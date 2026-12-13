@@ -6,7 +6,9 @@
 from __future__ import annotations
 
 import asyncio
+from datetime import datetime
 import time
+from zoneinfo import ZoneInfo
 
 import pytest
 
@@ -15,6 +17,7 @@ from hippo.core.heartbeat import Heartbeat
 
 T0 = 1_760_000_000
 DAY = 86400
+TZ = ZoneInfo("Asia/Shanghai")
 
 
 def _hb(store, **kw) -> Heartbeat:
@@ -71,7 +74,7 @@ def test_all_steps_failing_never_raises(store):
     for name in ("_plans", "_doubts", "_mood", "_tier", "_consolidate", "_curiosity"):
         setattr(hb, name, lambda _now: (_ for _ in ()).throw(ValueError("x")))
     # 设在 03:00，让 consolidate 的每日闸门也放行，六步才会全炸
-    t3 = int(time.mktime((2026, 1, 2, 3, 0, 0, 0, 0, -1)))
+    t3 = int(datetime(2026, 1, 2, 3, 0, tzinfo=TZ).timestamp())
     rep = hb.tick(now=t3)
     assert rep.errors == 6
     assert len(rep.steps) == 6
@@ -112,7 +115,7 @@ def test_mood_decays_and_stamps_updated(store):
 
 def test_daily_consolidate_only_once(store):
     """03:00 那一轮跑一次，同一天再 tick 不重复跑。"""
-    t3 = int(time.mktime((2026, 1, 2, 3, 0, 0, 0, 0, -1)))
+    t3 = int(datetime(2026, 1, 2, 3, 0, tzinfo=TZ).timestamp())
     hb = _hb(store)
     first = hb.tick(now=t3)
     second = hb.tick(now=t3 + 60)

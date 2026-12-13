@@ -145,9 +145,9 @@ def _seed_memory(store: Store) -> int:
 
 def test_degraded_pack_is_a_c_anchor_only(wired, cfg):
     _seed_memory(wired)
-    full = pack(wired, "s", "我什么时候搬家？", cfg=cfg, now=datetime(2026, 11, 6, 12, 0))
-    low = pack(wired, "s", "我什么时候搬家？", cfg=cfg, degrade=True,
-               now=datetime(2026, 11, 6, 12, 0))
+    now = datetime(2026, 11, 6, 12, 0, tzinfo=ZoneInfo(TZ))
+    full = pack(wired, "s", "我什么时候搬家？", cfg=cfg, now=now)
+    low = pack(wired, "s", "我什么时候搬家？", cfg=cfg, degrade=True, now=now)
 
     assert [b.name for b in low.blocks] == ["persona", "pinned", "anchor"]
     assert low.degraded is True
@@ -164,7 +164,7 @@ def test_degraded_pack_is_a_c_anchor_only(wired, cfg):
 def test_degraded_pack_does_not_poison_reuse_state(wired, cfg):
     """降级那几轮不能把 last_pack_d 写成空，否则恢复后第一轮静默失忆。"""
     _seed_memory(wired)
-    now = datetime(2026, 11, 6, 12, 0)
+    now = datetime(2026, 11, 6, 12, 0, tzinfo=ZoneInfo(TZ))
     pack(wired, "s", "我什么时候搬家？", cfg=cfg, now=now)
     before = wired.get_state("s", "last_pack_d", "")
     assert before

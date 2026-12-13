@@ -496,7 +496,7 @@ def _targeted_self_fact(store: Any, session: str, question: str) -> str:
     return f"[当前事实] 用户的{spec.cn if spec else name}：{'、'.join(values)}"
 
 
-def _fmt_plan(p: Any, now_ts: int) -> str:
+def _fmt_plan(p: Any, now_ts: int, tz: str = "Asia/Shanghai") -> str:
     """M19.3 到点注入格式。手册快照：
 
         [计划] 现在是 08:00，到点了：叫用户起来干活
@@ -507,7 +507,10 @@ def _fmt_plan(p: Any, now_ts: int) -> str:
     能唤起"我说过这话"的记忆（原文是唯一真相源，对计划同样成立）。
     missed 的说明只进第一条 line 的下一行，不展开小作文。
     """
-    hhmm = datetime.fromtimestamp(now_ts).strftime("%H:%M")
+    try:
+        hhmm = datetime.fromtimestamp(now_ts, ZoneInfo(tz or "Asia/Shanghai")).strftime("%H:%M")
+    except Exception:  # noqa: BLE001
+        hhmm = datetime.fromtimestamp(now_ts).strftime("%H:%M")
     lines = [f"[计划] 现在是 {hhmm}，到点了：{p.content}"]
     if p.raw_hint:
         lines.append(f"原话：「{p.raw_hint}」")
@@ -518,7 +521,7 @@ def _fmt_plan(p: Any, now_ts: int) -> str:
 
 
 def _dynamic(store: Any, session: str, now: datetime, cfg: Any = None,
-             upcoming_action: str = ""
+             upcoming_action: str = "", tz: str = "Asia/Shanghai"
              ) -> tuple[str, list[str]]:
     """E 段。教训 > 存疑 > 计划 > 情绪，超预算先丢情绪（手册 M13.1）。
 
@@ -563,7 +566,7 @@ def _dynamic(store: Any, session: str, now: datetime, cfg: Any = None,
         if p.id in seen_ids:
             continue
         seen_ids.add(p.id)
-        parts.append(_fmt_plan(p, now_ts))
+        parts.append(_fmt_plan(p, now_ts, tz=tz))
 
     # 3) 情绪：一行行为指令（M20.3），lazy 衰减到当前时刻（M20.1）
     a = store.get_affect(session)
@@ -811,7 +814,7 @@ def pack(
         inj_ids = [it.id for it in items[:mem_text.count("[记忆 · ")]]
     memory = Block("memory", mem_text, budget=budget_of["memory"] + raw_extra)
     dyn_text, dyn_drop = _dynamic(store, session, now, cfg=cfg,
-                                  upcoming_action=upcoming_action)
+                                  upcoming_action=upcoming_action, tz=tz)
     direct_fact = _targeted_self_fact(store, session, user_msg)
     if direct_fact:
         dyn_text = "\n".join(part for part in (direct_fact, dyn_text) if part)
