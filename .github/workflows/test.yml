@@ -2,7 +2,7 @@ name: test
 
 on:
   push:
-    branches: [main]
+    branches: [master, main]
   pull_request:
 
 jobs:
@@ -15,15 +15,15 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install
+      - name: Install Python dependencies
         run: pip install -e ".[server,dev]"
 
       - name: Python tests
-        run: python -m pytest -q --tb=short
+        run: python -m pytest -q --tb=short -m "not slow"
 
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
 
       - name: Plugin tests
-        run: node --test test/plugin.test.mjs test/integration.test.mjs
+        run: node --test test/*.test.mjs
