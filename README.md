@@ -2,16 +2,16 @@
 
 # 叙界记忆 1.1.19
 
-### DeepSeek Harness (DSH) 官方记忆插件适配器 · 由 [`hippo-mem`](https://github.com/Shoren-Syi/hippo-mem) 零向量库内核驱动
+### DeepSeek Harness (DSH) 官方记忆插件适配器 · 由 [`hippo-proxy`](https://github.com/Shoren-Syi/hippo-proxy) 零向量库内核驱动
 
 给对话一座可以回看的记忆空间。<br>
 从对话中整理值得记住的事件、事实与人物，在需要时按前缀缓存友好方式找回，并在三维看板里看见它们的联系。
 
-> **通用开发者 / 非 DSH 用户？** 只需要面向任意 OpenAI 兼容模型（DeepSeek / OpenAI / Ollama / vLLM / SillyTavern）的独立记忆代理 + 可视化图谱？请直接使用独立内核仓库与 PyPI 包：**[`Shoren-Syi/hippo-mem`](https://github.com/Shoren-Syi/hippo-mem)**（`pip install hippo-mem`）。本仓库作为其 **DeepSeek Harness (DSH)** 原生插件适配器存在，内置侧栏集成、宿主生命周期管理与 Windows x64 Python 运行时。
+> **通用开发者 / 非 DSH 用户？** 只需要面向任意 OpenAI 兼容模型（DeepSeek / OpenAI / Ollama / vLLM / SillyTavern）的独立记忆代理 + 可视化图谱？请直接使用独立内核仓库与 PyPI 包：**[`Shoren-Syi/hippo-proxy`](https://github.com/Shoren-Syi/hippo-proxy)**（`pip install hippo-proxy`）。本仓库作为其 **DeepSeek Harness (DSH)** 原生插件适配器存在，内置侧栏集成、宿主生命周期管理与 Windows x64 Python 运行时。
 
 [![CI](https://github.com/Shoren-Syi/dsh-plugin-xujie-memory/actions/workflows/test.yml/badge.svg)](https://github.com/Shoren-Syi/dsh-plugin-xujie-memory/actions/workflows/test.yml)
 [![npm version](https://img.shields.io/npm/v/dsh-plugin-xujie-memory?color=83aaff&label=npm)](https://www.npmjs.com/package/dsh-plugin-xujie-memory)
-[![Core Kernel](https://img.shields.io/badge/kernel-hippo--mem-efc683)](https://github.com/Shoren-Syi/hippo-mem)
+[![Core Kernel](https://img.shields.io/badge/kernel-hippo--proxy-efc683)](https://github.com/Shoren-Syi/hippo-proxy)
 [![License](https://img.shields.io/badge/license-MIT-73d6c9)](LICENSE)
 [![Platform](https://img.shields.io/badge/Windows-x64-91b5cc)](#运行环境)
 
@@ -43,7 +43,7 @@
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | `none`（最近 5 轮 + 人设） | `6.0%` | `0.000` | `549` | `12.4%` (`1.00x`) | `0 ms` | `0` |
 | `full`（全量历史重读，8k 上限） | `100.0%` | `0.000` | `4,412` | `100.0%` (`8.04x`) | `2 ms` | `0` |
-| **叙界记忆（`hippo-mem` 内核）** | **`100.0%`** | **`0.000`** | **`745`** | **`16.9%`（省 83.1%）** | **`3 ms`** | **`0`** |
+| **叙界记忆（`hippo-proxy` 内核）** | **`100.0%`** | **`0.000`** | **`745`** | **`16.9%`（省 83.1%）** | **`3 ms`** | **`0`** |
 
 ### 并发压测与月度费用（`loadtest.py` + `cost_report.py`）
 
@@ -52,7 +52,7 @@
 
 ## 让记忆有迹可循
 
-长对话里，重要的信息常常散落在许多轮消息中。叙界记忆接收 DSH 会话事件，由本地 `hippo-mem` 内核整理事件、事实与人物信息，在当前会话需要时以固定前缀结构组装相关记忆。你也可以在侧栏打开看板，查看、搜索和管理这些内容。
+长对话里，重要的信息常常散落在许多轮消息中。叙界记忆接收 DSH 会话事件，由本地 `hippo-proxy` 内核整理事件、事实与人物信息，在当前会话需要时以固定前缀结构组装相关记忆。你也可以在侧栏打开看板，查看、搜索和管理这些内容。
 
 | 能力 | 能做什么 |
 | :--- | :--- |
@@ -112,14 +112,14 @@ Windows x64 安装包内含 Python 运行时，插件会自动启动本地内核
 
 ## English Summary
 
-`dsh-plugin-xujie-memory` is the official **DeepSeek Harness (DSH)** plugin adapter powered by the standalone **[`hippo-mem`](https://github.com/Shoren-Syi/hippo-mem)** zero-vector-DB SQLite memory kernel (`pip install hippo-mem`).
+`dsh-plugin-xujie-memory` is the official **DeepSeek Harness (DSH)** plugin adapter powered by the standalone **[`hippo-proxy`](https://github.com/Shoren-Syi/hippo-proxy)** zero-vector-DB SQLite memory kernel (`pip install hippo-proxy`).
 
 - **100% recall** on 200-turn benchmarks at **745 tok/turn** (-83.1% vs full replay), **59 MB peak RSS** on 8,001 events at 20 concurrency, **0 idle LLM calls/24h**.
 - Ships with native DSH sidebar integration, interactive 3D memory field, lifecycle management, and a bundled Windows x64 Python runtime.
-- Want the standalone proxy + visual graph for OpenAI, DeepSeek, Ollama, vLLM, or SillyTavern? Head to **[Shoren-Syi/hippo-mem](https://github.com/Shoren-Syi/hippo-mem)**.
+- Want the standalone proxy + visual graph for OpenAI, DeepSeek, Ollama, vLLM, or SillyTavern? Head to **[Shoren-Syi/hippo-proxy](https://github.com/Shoren-Syi/hippo-proxy)**.
 
 ---
 
 <p align="center">
-<a href="https://github.com/Shoren-Syi/hippo-mem">hippo-mem 独立内核</a> · <a href="RELEASE.md">安装与升级</a> · <a href="CHANGELOG.md">更新记录</a> · <a href="https://github.com/Shoren-Syi/dsh-plugin-xujie-memory/issues">问题反馈</a> · <a href="LICENSE">MIT License</a>
+<a href="https://github.com/Shoren-Syi/hippo-proxy">hippo-proxy 独立内核</a> · <a href="RELEASE.md">安装与升级</a> · <a href="CHANGELOG.md">更新记录</a> · <a href="https://github.com/Shoren-Syi/dsh-plugin-xujie-memory/issues">问题反馈</a> · <a href="LICENSE">MIT License</a>
 </p>
