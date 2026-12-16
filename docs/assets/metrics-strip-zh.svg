@@ -1,34 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 154" width="1200" height="154" role="img" aria-label="叙界记忆核心实测指标：200轮100%召回、省83.1% Token、峰值59MB内存、0次24h挂机调用">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 154" width="1200" height="154" role="img" aria-label="叙界记忆温柔又可靠的实测表现：200轮长聊100%记住、省83.1% Token、仅占59MB内存、深夜零打扰">
   <g transform="translate(12, 10)">
-    <rect x="0" y="0" width="282" height="134" rx="14" fill="#090f1d" stroke="#83aaff" stroke-opacity="0.34" stroke-width="1.2" />
-    <rect x="18" y="0" width="68" height="3" rx="1.5" fill="#83aaff" />
-    <circle cx="260" cy="24" r="4" fill="#83aaff" fill-opacity="0.88" />
-    <text x="22" y="29" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" letter-spacing="0.8" fill="#83aaff">200 轮长对话召回</text>
-    <text x="22" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-1" fill="#f8fafc">100.0%</text>
-    <text x="22" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#94a3b8">50 针测试集 · 0.000 事实矛盾率</text>
+    <rect x="0" y="0" width="282" height="134" rx="18" fill="#101730" stroke="#93c5fd" stroke-opacity="0.38" stroke-width="1.2" />
+    <rect x="20" y="0" width="66" height="3.2" rx="1.6" fill="#93c5fd" />
+    <polygon points="258.0,18.8 259.2,22.8 263.2,24.0 259.2,25.2 258.0,29.2 256.8,25.2 252.8,24.0 256.8,22.8" fill="#93c5fd" fill-opacity="0.9" />
+    <text x="22" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" font-weight="700" fill="#93c5fd">200 轮长聊也不忘</text>
+    <text x="22" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-1" fill="#fffbeb">100.0%</text>
+    <text x="22" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#cbd5e1">记得提过的每件小事 · 0 事实矛盾</text>
   </g>
   <g transform="translate(310, 10)">
-    <rect x="0" y="0" width="282" height="134" rx="14" fill="#090f1d" stroke="#efc683" stroke-opacity="0.34" stroke-width="1.2" />
-    <rect x="18" y="0" width="68" height="3" rx="1.5" fill="#efc683" />
-    <circle cx="260" cy="24" r="4" fill="#efc683" fill-opacity="0.88" />
-    <text x="22" y="29" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" letter-spacing="0.8" fill="#efc683">TOKEN 成本节省</text>
-    <text x="22" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-1" fill="#f8fafc">-83.1%</text>
-    <text x="22" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#94a3b8">745 tok/轮 · ~72% 前缀缓存命中</text>
+    <rect x="0" y="0" width="282" height="134" rx="18" fill="#101730" stroke="#fde68a" stroke-opacity="0.38" stroke-width="1.2" />
+    <rect x="20" y="0" width="66" height="3.2" rx="1.6" fill="#fde68a" />
+    <polygon points="258.0,18.8 259.2,22.8 263.2,24.0 259.2,25.2 258.0,29.2 256.8,25.2 252.8,24.0 256.8,22.8" fill="#fde68a" fill-opacity="0.9" />
+    <text x="22" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" font-weight="700" fill="#fde68a">轻装回忆更省心</text>
+    <text x="22" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-1" fill="#fffbeb">-83.1%</text>
+    <text x="22" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#cbd5e1">只带此刻相关记忆 · 轻度 ¥2.13/月</text>
   </g>
   <g transform="translate(608, 10)">
-    <rect x="0" y="0" width="282" height="134" rx="14" fill="#090f1d" stroke="#73d6c9" stroke-opacity="0.34" stroke-width="1.2" />
-    <rect x="18" y="0" width="68" height="3" rx="1.5" fill="#73d6c9" />
-    <circle cx="260" cy="24" r="4" fill="#73d6c9" fill-opacity="0.88" />
-    <text x="22" y="29" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" letter-spacing="0.8" fill="#73d6c9">进程峰值常驻内存</text>
-    <text x="22" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-1" fill="#f8fafc">59 MB</text>
-    <text x="22" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#94a3b8">4.87 MB WAL · 3 ms p50 装配</text>
+    <rect x="0" y="0" width="282" height="134" rx="18" fill="#101730" stroke="#86efdb" stroke-opacity="0.38" stroke-width="1.2" />
+    <rect x="20" y="0" width="66" height="3.2" rx="1.6" fill="#86efdb" />
+    <polygon points="258.0,18.8 259.2,22.8 263.2,24.0 259.2,25.2 258.0,29.2 256.8,25.2 252.8,24.0 256.8,22.8" fill="#86efdb" fill-opacity="0.9" />
+    <text x="22" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" font-weight="700" fill="#86efdb">轻巧安静不占空间</text>
+    <text x="22" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-1" fill="#fffbeb">59 MB</text>
+    <text x="22" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#cbd5e1">单文件本地小库 · 3 ms 悄悄备好</text>
   </g>
   <g transform="translate(906, 10)">
-    <rect x="0" y="0" width="282" height="134" rx="14" fill="#090f1d" stroke="#b49cff" stroke-opacity="0.34" stroke-width="1.2" />
-    <rect x="18" y="0" width="68" height="3" rx="1.5" fill="#b49cff" />
-    <circle cx="260" cy="24" r="4" fill="#b49cff" fill-opacity="0.88" />
-    <text x="22" y="29" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" letter-spacing="0.8" fill="#b49cff">24H 挂机模型调用</text>
-    <text x="22" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-1" fill="#f8fafc">0 次</text>
-    <text x="22" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#94a3b8">轻度 ¥2.13/月 · 本地六步心跳</text>
+    <rect x="0" y="0" width="282" height="134" rx="18" fill="#101730" stroke="#f9a8d4" stroke-opacity="0.38" stroke-width="1.2" />
+    <rect x="20" y="0" width="66" height="3.2" rx="1.6" fill="#f9a8d4" />
+    <polygon points="258.0,18.8 259.2,22.8 263.2,24.0 259.2,25.2 258.0,29.2 256.8,25.2 252.8,24.0 256.8,22.8" fill="#f9a8d4" fill-opacity="0.9" />
+    <text x="22" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" font-weight="700" fill="#f9a8d4">深夜静默零打扰</text>
+    <text x="22" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-1" fill="#fffbeb">0 次</text>
+    <text x="22" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#cbd5e1">24h 挂机零偷跑调用 · 安静守候</text>
   </g>
 </svg>

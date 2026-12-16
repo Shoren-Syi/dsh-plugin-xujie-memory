@@ -1,55 +1,56 @@
 <div align="center">
 
-<img src="docs/assets/hero-banner-en.svg" alt="Xujie Memory — Official DeepSeek Harness (DSH) Memory Plugin powered by hippo-proxy" width="100%" />
+<img src="docs/assets/hero-banner-en.svg" alt="Xujie Memory — Let memory emerge naturally, beyond the context window" width="100%" />
 
 <br />
 
 # Xujie Memory 1.1.19
 
-**Official DeepSeek Harness (DSH) Long-Term Memory Plugin Adapter · Powered by [`hippo-proxy`](https://github.com/Shoren-Syi/hippo-proxy)**
+**Let memory emerge naturally — so your AI reaches beyond the context window ✨**
 
-[![CI](https://img.shields.io/github/actions/workflow/status/Shoren-Syi/dsh-plugin-xujie-memory/test.yml?branch=master&style=flat-square&label=CI&color=73d6c9)](https://github.com/Shoren-Syi/dsh-plugin-xujie-memory/actions/workflows/test.yml)
-[![npm version](https://img.shields.io/npm/v/dsh-plugin-xujie-memory?style=flat-square&color=83aaff&label=npm)](https://www.npmjs.com/package/dsh-plugin-xujie-memory)
-[![Core Kernel](https://img.shields.io/badge/kernel-hippo--proxy-efc683?style=flat-square)](https://github.com/Shoren-Syi/hippo-proxy)
-[![Platform](https://img.shields.io/badge/Windows-x64%20Bundled-b49cff?style=flat-square)](#runtime-environment)
-[![License: MIT](https://img.shields.io/badge/License-MIT-73d6c9?style=flat-square)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/Shoren-Syi/dsh-plugin-xujie-memory/test.yml?branch=master&style=flat-square&label=CI&color=86efdb)](https://github.com/Shoren-Syi/dsh-plugin-xujie-memory/actions/workflows/test.yml)
+[![npm version](https://img.shields.io/npm/v/dsh-plugin-xujie-memory?style=flat-square&color=93c5fd&label=npm)](https://www.npmjs.com/package/dsh-plugin-xujie-memory)
+[![Core Kernel](https://img.shields.io/badge/kernel-hippo--proxy-fde68a?style=flat-square)](https://github.com/Shoren-Syi/hippo-proxy)
+[![Platform](https://img.shields.io/badge/Windows-x64%20Bundled-f9a8d4?style=flat-square)](#runtime-environment)
+[![License: MIT](https://img.shields.io/badge/License-MIT-c4b5fd?style=flat-square)](LICENSE)
 
 [简体中文](README.md) · **English**
 
-[3D Memory Board](#-interactive-3d-memory-board) · [Benchmarks](#-measured-benchmarks) · [Why Xujie Memory](#-why-xujie-memory) · [Architecture](#-architecture--4-layer-memory-field) · [Quickstart](#-60-second-quickstart) · [FAQ](#-faq)
-
-<br />
-
-Give your conversations a living space to remember.<br />
-Extracts meaningful events, facts, and entities from DSH chats, packs them in a **prefix-cache-friendly** order on recall, and visualizes their connections in an **interactive 3D sidebar graph**.
+[3D Starfield](#-open-the-sidebar-step-into-a-living-starfield) · [Natural Emergence](#-when-memory-emerges-naturally) · [How It Grows](#-how-a-memory-emerges) · [Benchmarks](#-measured-benchmarks) · [Quickstart](#-bring-the-little-hippo-home-in-60s) · [FAQ](#-faq)
 
 </div>
 
+<br />
+
+> *Context windows always end — but late-night talks, passing favorites, and quiet promises shouldn't vanish the moment they scroll out of view.*
+>
+> **Xujie Memory** isn't built to feel like a cold search engine. It brings a gentle little local hippocampus 🫧 into **DeepSeek Harness (DSH)**: catching meaningful moments as you talk, letting everyday trivia soften with time like real human memory, and lighting up the right star the instant you ask *"Do you remember back then…?"*
+
 > [!TIP]
-> **Not using DeepSeek Harness (DSH)?**
-> Looking for a standalone zero-vector-DB memory proxy (`hippo serve`) or native MCP server (`hippo mcp`) for **OpenAI, DeepSeek, Ollama, vLLM, SillyTavern, Claude Code, or Cursor**?
-> Head directly to the standalone kernel repository & PyPI package: **[`Shoren-Syi/hippo-proxy`](https://github.com/Shoren-Syi/hippo-proxy)** (`pip install hippo-proxy`).
-> This repository is its official **DSH plugin adapter**, bundling native sidebar integration, host lifecycle supervision, and a ready-to-run Windows x64 Python runtime.
+> **Not on DeepSeek Harness (DSH)?**
+> Want this same zero-vector-DB memory brain for **OpenAI, DeepSeek, Ollama, vLLM, SillyTavern, Claude Code, or Cursor (MCP)**?
+> Meet the standalone kernel & PyPI package: **[`Shoren-Syi/hippo-proxy`](https://github.com/Shoren-Syi/hippo-proxy)** (`pip install hippo-proxy`).
+> This repository is its official **DSH native plugin**, complete with a 3D sidebar starfield, host supervision, and a bundled Windows x64 Python runtime.
 
 ---
 
-## 🌌 Interactive 3D Memory Board
+## 🌌 Open the Sidebar, Step Into a Living Starfield
 
 <div align="center">
-  <img src="docs/memory-board.gif" alt="Xujie Memory 3D Memory Field live animation" width="100%" />
-  <p><sub>Live capture inside the DSH sidebar — 3-layer memory field (Persistent · Pinned · Forgetting) + outer Doubts halo growing organically from real conversations</sub></p>
+  <img src="docs/memory-board.gif" alt="Xujie Memory 3D Starfield live animation" width="100%" />
+  <p><sub>Live inside the DSH sidebar — every glowing star is a real moment from your chats, quietly connecting and breathing over time</sub></p>
 </div>
 
 <details>
-<summary>📸 View high-resolution screenshots (Full 3D Field · Node Detail Inspector · Event Explorer)</summary>
+<summary>📸 Peek at high-resolution starfield views (Full Constellation · Memory Detail · Timeline Explorer)</summary>
 
 <br />
 
-| Full 3D Memory Field | Node Detail Inspector & Source Drill |
+| Full 3D Starfield | Inspect a Star · Original Words & Links |
 | :---: | :---: |
-| ![Full 3D Memory Field](docs/memory-dashboard.png) | ![Node Detail Inspector](docs/board-detail.png) |
+| ![Full 3D Starfield](docs/memory-dashboard.png) | ![Memory Detail](docs/board-detail.png) |
 
-| Event List & Keyword Explorer |
+| Browse Timeline · Search by Weight & Keywords |
 | :---: |
 | ![Event Explorer](docs/board-list.png) |
 
@@ -58,82 +59,53 @@ Extracts meaningful events, facts, and entities from DSH chats, packs them in a 
 <br />
 
 <div align="center">
-  <img src="docs/assets/metrics-strip-en.svg" alt="Key measured metrics: 100.0% 200-turn recall, -83.1% token savings, 59 MB peak RAM, 0 idle LLM calls" width="100%" />
+  <img src="docs/assets/metrics-strip-en.svg" alt="Xujie Memory warm and reliable benchmarks: 100% recall, -83.1% tokens, 59 MB RAM, 0 idle calls" width="100%" />
 </div>
 
 ---
 
-## 📊 Measured Benchmarks
-
-Reproduced locally via the built-in benchmark suite (`eval_all.py` / `loadtest.py` / `cost_report.py`) on a **single SQLite WAL file with zero vector databases and zero GPU**:
-
-### 200-Turn Long-Conversation Recall & Token Cost (`eval_all.py`, 50-needle suite)
-
-| Mode | Recall | Fact Contradictions | Avg Tokens / Turn | Cost vs Full Replay | Pack p50 Latency | 24h Idle LLM Calls |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `none` (last 5 turns + persona) | `6.0%` | `0.000` | `549` | `12.4%` (`1.00x`) | `0 ms` | `0` |
-| `full` (full replay, 8k cap) | `100.0%` | `0.000` | `4,412` | `100.0%` (`8.04x`) | `2 ms` | `0` |
-| **Xujie Memory (`hippo-proxy`)** | **`100.0%`** | **`0.000`** | **`745`** | **`16.9%` (-83.1%)** | **`3 ms`** | **`0`** |
-
-### Concurrency Stress Test & Estimated Monthly Cost
-
-- **8,001-Event Concurrency Stress Test (`loadtest.py`)**: SQLite WAL file is only **`4.87 MB`**; 20 concurrent × 100 streaming requests achieved **`0.0%` error rate** and **`0` `database is locked`** errors; proxy p50 **`186 ms`** / p95 **`240 ms`**; peak process RSS only **`59 MB`**.
-- **Estimated Monthly API Cost (`cost_report.py`)** (745 input + 250 output tokens/turn, ~72% prefix cache hit, extraction amortized): Light (20 turns/day) **¥2.13/mo** · Medium (100 turns/day) **¥10.64/mo** · Heavy (500 turns/day) **¥53.19/mo**.
-
----
-
-## ✨ Why Xujie Memory?
-
-| Dimension | Full History Replay | Vector DB + Embeddings | **Xujie Memory (`hippo-proxy` SQLite)** |
-| :--- | :--- | :--- | :--- |
-| **Runtime Footprint** | Stateless (prompt cost explodes) | Docker + Vector DB + Embedder (GBs) | **1 SQLite file · `59 MB` peak RAM · 0 GPU** |
-| **KV Prefix Cache** | Preserved until truncation | **Broken** (shuffled chunks bust cache) | **~72% hit rate** via `A→B→C→D→E` packing |
-| **Dates, Names & Negations** | Exact inside window | Fuzzy cosine false positives | **Deterministic FTS5 BM25** + temporal facts |
-| **Forgetting & Recall** | Hard window cutoff | Flat Top-K (stale noise accumulates) | **Ebbinghaus decay** + cold nostalgia recall |
-| **Observability** | Scroll raw transcript | Opaque float vectors | **Live 3D DSH sidebar graph** + raw drill-down |
-
-### Highlights
+## ✨ When Memory Emerges Naturally
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-**📝 Verbatim-Anchored Extraction**
-Captures DSH turns automatically and extracts structured events, facts, entities, and digests asynchronously once an API key is configured. Memories remain anchored to original utterances (`raw`) with zero-LLM raw-turn fallback.
+**🫧 Quietly Caught, Anchored to Your Real Words**
+No need to say *"remember this!"* Xujie Memory saves turns gently in the background and distills events, preferences, people, and digests once your API key is set — always anchored to your original words (`raw`), with zero-LLM raw-turn fallback.
 
 </td>
 <td width="50%" valign="top">
 
-**⚡ Prefix-Cache-Friendly Packing**
-Assembles context strictly in `A:Persona → B:Cards → C:Pinned/Facts → D:Memory → E:Dynamic → Anchor` order via synchronous host caching — zero blocking on first-token latency.
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-**⏳ Ebbinghaus Forgetting & Session Boundaries**
-Memories decay naturally across `hot / warm / cold` tiers so casual chats stay clean while explicit recall (*"before"*, *"earlier"*) penetrates cold storage. User facts inherit cross-session; events and doubts stay session-isolated.
-
-</td>
-<td width="50%" valign="top">
-
-**🌌 Native 3D DSH Sidebar Field**
-Browse events, facts, entities, doubts, backups, and kernel health right inside the DSH sidebar with interactive orbital zoom, node inspection, and one-click maintenance.
+**🌙 Gentle Forgetting, Never Truly Lost**
+Just like us, ordinary moments softly fade along Ebbinghaus curves (`hot → warm → cold`) so stale noise stays out of the way — yet nostalgic cues (*"before"*, *"back then"*) reach right into cold storage to wake them back up.
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-**💓 Zero-Cost Local Heartbeat & Daily Backups**
-Runs a 6-step pure-local maintenance tick every 60s plus daily `VACUUM INTO` hot backups (retaining the latest 7 snapshots) — **0 idle LLM calls** by construction.
+**💫 Knows You Across New Chats**
+Start a fresh thread without re-introducing yourself. Long-term facts and traits inherit across sessions by default, while per-session events, plans, and doubts stay neatly scoped.
 
 </td>
 <td width="50%" valign="top">
 
-**🛡️ Crash-Safe Lifecycle & Optional QQ Bridge**
-Supervised via `--parent-pid` watchdog with automatic fail-open degradation so memory errors never interrupt chat. Ships with an opt-in OneBot QQ bridge (disabled by default).
+**🪶 Light on Tokens, Zero Chat Lag**
+Packs context in a steady `A:Persona → B:People → C:Pinned/Facts → D:Emerged Recall → E:Live → Anchor` order (~72% KV prefix cache hit) using synchronous host caching so first-token speed never slows down.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**🪐 Transparent 3D Starfield, Not a Black Box**
+No opaque float vectors. Open **Memory (记忆)** in the DSH sidebar to orbit your memories, read original transcripts, pin cherished promises, or trigger one-click backups.
+
+</td>
+<td width="50%" valign="top">
+
+**🏡 Lives 100% Locally, Quiet at Night**
+A 60-second pure-local heartbeat maintains moods, tiers, and daily `VACUUM INTO` hot backups (7 snapshots kept) with **0 idle LLM calls**. Fail-open supervision guarantees memory errors never break chat.
 
 </td>
 </tr>
@@ -141,22 +113,37 @@ Supervised via `--parent-pid` watchdog with automatic fail-open degradation so m
 
 ---
 
-## 🏗️ Architecture & 4-Layer Memory Field
+## 🪐 How a Memory Emerges
 
 <div align="center">
-  <img src="docs/assets/architecture-en.svg" alt="Xujie Memory DSH Plugin System Architecture" width="100%" />
+  <img src="docs/assets/architecture-en.svg" alt="How a Memory Emerges Naturally in Xujie Memory" width="100%" />
 </div>
 
 <br />
 
-- 🔵 **Persistent Layer**: Long-lived user facts and character traits (inherited across sessions when enabled).
-- 🟡 **Pinned Layer**: Explicitly starred or pinned highlights that never decay.
-- 🟢 **Forgetting Pool**: Event memories governed by Ebbinghaus decay curves (`hot → warm → cold`).
-- ✦ **Doubts Halo**: Outer-ring nodes holding unverified candidates awaiting future confirmation.
+- 🔵 **Eternal Stars (Persistent)**: Long-lived facts and traits that travel with you across sessions.
+- 🟡 **Keepsake Box (Pinned)**: Promises and highlights you star — they never fade.
+- 🟢 **Tidal Pool (Forgetting)**: Everyday memories rising and softening with Ebbinghaus curves (`hot → warm → cold`).
+- ✦ **Curious Halo (Doubts)**: Unconfirmed details orbiting gently on the outer ring until you clarify them.
 
 ---
 
-## ⚡ 60-Second Quickstart
+## 📊 Measured Benchmarks
+
+Warmth in spirit, rock-solid engineering underneath — reproduced locally on a **single SQLite WAL file, zero vector DB, zero GPU**:
+
+| Mode | Recall (200-turn) | Fact Contradictions | Avg Tokens / Turn | Cost vs Full Replay | Pack p50 | 24h Idle LLM Calls |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `none` (last 5 turns + persona) | `6.0%` | `0.000` | `549` | `12.4%` (`1.00x`) | `0 ms` | `0` |
+| `full` (full replay, 8k cap) | `100.0%` | `0.000` | `4,412` | `100.0%` (`8.04x`) | `2 ms` | `0` |
+| **Xujie Memory (`hippo-proxy`)** | **`100.0%`** | **`0.000`** | **`745`** | **`16.9%` (-83.1%)** | **`3 ms`** | **`0`** |
+
+- **8,001-Event Concurrency Stress Test**: `4.87 MB` SQLite WAL · 20 concurrent × 100 streaming requests · **`0.0%` errors** · **`0` lock errors** · **`59 MB` peak RSS**.
+- **Estimated Monthly Cost**: Light (20 turns/day) **¥2.13/mo** · Medium (100 turns/day) **¥10.64/mo** · Heavy (500 turns/day) **¥53.19/mo**.
+
+---
+
+## 🚀 Bring the Little Hippo Home in 60s
 
 1. **Install into your DeepSeek Harness profile**:
 
@@ -164,39 +151,39 @@ Supervised via `--parent-pid` watchdog with automatic fail-open degradation so m
    dsh plugin --profile <your-profile> add dsh-plugin-xujie-memory@1.1.19
    ```
 
-   Or search for `dsh-plugin-xujie-memory` in DSH's **Add Plugin** UI.
+   Or search `dsh-plugin-xujie-memory` right inside DSH's **Add Plugin** screen.
 
-2. **Restart DSH** and open **Memory (记忆)** from the sidebar.
+2. **Restart DSH** and open **Memory (记忆)** in the sidebar.
 
-3. **Configure an extraction API key** in DSH Credentials, the `DEEPSEEK_API_KEY` environment variable, or plugin settings. (Signing into a DeepSeek account alone does not configure an extraction API key; without one, raw turns are still recorded locally without LLM extraction.)
+3. **Add an extraction API key** in DSH Credentials, `DEEPSEEK_API_KEY`, or plugin settings. (Signing into a DeepSeek account alone does not configure an extraction API key; without one, raw turns are still safely saved locally.)
 
 ### Runtime Environment
 
-- **Windows x64**: Bundles a complete Python runtime out of the box — the local kernel starts automatically.
-- **macOS / Linux**: Requires Python `>= 3.11` and kernel dependencies. See [`RELEASE.md`](RELEASE.md) for upgrade, backup, and rollback notes.
+- **Windows x64**: Bundles a ready-to-run Python runtime out of the box.
+- **macOS / Linux**: Requires Python `>= 3.11` and kernel dependencies. See [`RELEASE.md`](RELEASE.md) for upgrade and rollback details.
 
 ---
 
-## ❓ FAQ
+## 💬 FAQ
 
 <details>
-<summary><b>Memory sidebar doesn't appear after installation?</b></summary>
+<summary><b>Don't see the Memory sidebar after installing?</b></summary>
 
-Restart DSH completely, confirm you installed into the active `--profile`, and inspect `~/.hippo/kernel.log`.
+Fully restart DSH, double-check you installed to the active `--profile`, and peek at `~/.hippo/kernel.log`.
 
 </details>
 
 <details>
-<summary><b>Why are no memories being extracted?</b></summary>
+<summary><b>Why is my starfield still empty?</b></summary>
 
-Check the **Status (状态)** tab in the board, verify an extraction API key is configured, and note that purely procedural or small-talk exchanges may intentionally yield no memory items.
+Check the **Status (状态)** tab to see pending turns and the latest extraction status, and make sure an extraction API key is configured. Small talk may naturally produce fewer entries — share a preference, story, or plan and watch the first stars appear ✨
 
 </details>
 
 <details>
-<summary><b>Will uninstalling delete my memories?</b></summary>
+<summary><b>Will uninstalling erase my memories?</b></summary>
 
-No. `~/.hippo/mem.db`, daily backups, and logs remain intact after uninstalling. Remove `~/.hippo/` manually if you want a full wipe.
+Never. `~/.hippo/mem.db`, daily backups, and logs stay safely on disk unless you manually delete `~/.hippo/`.
 
 </details>
 
@@ -205,5 +192,9 @@ No. `~/.hippo/mem.db`, daily backups, and logs remain intact after uninstalling.
 <div align="center">
 
 [`hippo-proxy` Standalone Kernel](https://github.com/Shoren-Syi/hippo-proxy) · [Release Notes](RELEASE.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Issues](https://github.com/Shoren-Syi/dsh-plugin-xujie-memory/issues) · [MIT License](LICENSE)
+
+<br />
+
+<sub>✨ May every meaningful conversation outlive the scrollback. Star ⭐ if the little hippo made your AI feel a little warmer!</sub>
 
 </div>
