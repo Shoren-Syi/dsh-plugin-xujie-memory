@@ -1,0 +1,46 @@
+name: "🐛 问题反馈 · Bug Report"
+description: 报告安装异常、侧栏看板问题、记忆抽取/召回异常或内核崩溃
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！填写以下信息能帮助我们更快定位问题。
+        > 如果你使用的是独立代理 / MCP Server（非 DSH 插件），请前往 [Shoren-Syi/hippo-proxy](https://github.com/Shoren-Syi/hippo-proxy/issues) 提交。
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 清晰描述发生了什么，以及你期望的行为是什么。
+      placeholder: 例如：安装完成后重启 DSH，侧栏看不到「记忆」入口……
+    validations:
+      required: true
+
+  - type: input
+    id: versions
+    attributes:
+      label: 环境信息
+      description: 操作系统、DSH 版本、叙界记忆插件版本（可在面板「状态」页查看）
+      placeholder: 例如：Windows 11 x64 / DSH 0.2.x / dsh-plugin-xujie-memory 1.1.19
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 安装插件 ...
+        2. 发送对话 ...
+        3. 打开侧栏 ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 内核日志片段（注意脱敏！）
+      description: 请附上 `~/.hippo/kernel.log` 中最近的报错段落。提交前请务必移除任何 API Key 或隐私对话内容。
+      render: text
