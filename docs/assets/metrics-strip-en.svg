@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 154" width="1200" height="154" role="img" aria-label="Xujie Memory measured metrics: 100% 200-turn recall, -83.1% tokens, 59 MB peak RAM, 0 idle calls">
+  <g transform="translate(12, 10)">
+    <rect x="0" y="0" width="282" height="134" rx="14" fill="#090f1d" stroke="#83aaff" stroke-opacity="0.34" stroke-width="1.2" />
+    <rect x="18" y="0" width="68" height="3" rx="1.5" fill="#83aaff" />
+    <circle cx="260" cy="24" r="4" fill="#83aaff" fill-opacity="0.88" />
+    <text x="22" y="29" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" letter-spacing="0.8" fill="#83aaff">200-TURN RECALL</text>
+    <text x="22" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-1" fill="#f8fafc">100.0%</text>
+    <text x="22" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#94a3b8">50-needle bench · 0.000 contradictions</text>
+  </g>
+  <g transform="translate(310, 10)">
+    <rect x="0" y="0" width="282" height="134" rx="14" fill="#090f1d" stroke="#efc683" stroke-opacity="0.34" stroke-width="1.2" />
+    <rect x="18" y="0" width="68" height="3" rx="1.5" fill="#efc683" />
+    <circle cx="260" cy="24" r="4" fill="#efc683" fill-opacity="0.88" />
+    <text x="22" y="29" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" letter-spacing="0.8" fill="#efc683">TOKEN SAVINGS</text>
+    <text x="22" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-1" fill="#f8fafc">-83.1%</text>
+    <text x="22" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#94a3b8">745 tok/turn · ~72% prefix cache hit</text>
+  </g>
+  <g transform="translate(608, 10)">
+    <rect x="0" y="0" width="282" height="134" rx="14" fill="#090f1d" stroke="#73d6c9" stroke-opacity="0.34" stroke-width="1.2" />
+    <rect x="18" y="0" width="68" height="3" rx="1.5" fill="#73d6c9" />
+    <circle cx="260" cy="24" r="4" fill="#73d6c9" fill-opacity="0.88" />
+    <text x="22" y="29" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" letter-spacing="0.8" fill="#73d6c9">PEAK RSS MEMORY</text>
+    <text x="22" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-1" fill="#f8fafc">59 MB</text>
+    <text x="22" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#94a3b8">4.87 MB WAL · 3 ms p50 assembly</text>
+  </g>
+  <g transform="translate(906, 10)">
+    <rect x="0" y="0" width="282" height="134" rx="14" fill="#090f1d" stroke="#b49cff" stroke-opacity="0.34" stroke-width="1.2" />
+    <rect x="18" y="0" width="68" height="3" rx="1.5" fill="#b49cff" />
+    <circle cx="260" cy="24" r="4" fill="#b49cff" fill-opacity="0.88" />
+    <text x="22" y="29" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" letter-spacing="0.8" fill="#b49cff">24H IDLE LLM CALLS</text>
+    <text x="22" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-1" fill="#f8fafc">0</text>
+    <text x="22" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#94a3b8">¥2.13/mo light · local 6-step heartbeat</text>
+  </g>
+</svg>

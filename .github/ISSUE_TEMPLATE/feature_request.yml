@@ -1,0 +1,26 @@
+name: "✨ 功能建议 · Feature Request"
+description: 提出新功能构想、三维看板交互优化或 DSH 体验改进建议
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你想解决什么场景或痛点？
+      placeholder: 例如：希望在记忆看板里能按时间范围筛选节点……
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 你期望的方案
+      description: 描述你理想中的交互或配置方式。
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: 补充说明或参考截图
+      description: 如有相关背景、截图或替代方案，欢迎附在这里。

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "🧠 独立内核 & MCP Server（hippo-proxy）"
+    url: https://github.com/Shoren-Syi/hippo-proxy/issues
+    about: 非 DSH 用户，或面向 OpenAI / Ollama / Claude Code / Cursor 的通用代理与 MCP 问题，请前往 hippo-proxy 仓库。
+  - name: "📖 安装、升级与回退指南（RELEASE.md）"
+    url: https://github.com/Shoren-Syi/dsh-plugin-xujie-memory/blob/master/RELEASE.md
+    about: 常见安装排查、Windows 文件锁升级步骤与已知限制说明。
