@@ -1,258 +1,260 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 356" width="1200" height="356" role="img" aria-label="叙界记忆 — DeepSeek Harness 官方长期记忆插件，由 hippo-proxy 零向量库内核驱动">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 356" width="1200" height="356" role="img" aria-label="叙界记忆 — 让记忆自然涌现，让 AI 的长度不止于上下文">
   <defs>
     <clipPath id="cardClip">
-      <rect x="1" y="1" width="1198" height="354" rx="20" />
+      <rect x="1" y="1" width="1198" height="354" rx="22" />
     </clipPath>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#050912" />
-      <stop offset="52%" stop-color="#0a1326" />
-      <stop offset="100%" stop-color="#060d1c" />
+      <stop offset="0%" stop-color="#0b1024" />
+      <stop offset="50%" stop-color="#141c3b" />
+      <stop offset="100%" stop-color="#181b3a" />
     </linearGradient>
-    <radialGradient id="nebulaBlue" cx="80%" cy="46%" r="44%">
-      <stop offset="0%" stop-color="#83aaff" stop-opacity="0.18" />
-      <stop offset="55%" stop-color="#73d6c9" stop-opacity="0.06" />
-      <stop offset="100%" stop-color="#060b14" stop-opacity="0" />
+    <radialGradient id="nebulaWarm" cx="18%" cy="22%" r="44%">
+      <stop offset="0%" stop-color="#fda4af" stop-opacity="0.16" />
+      <stop offset="50%" stop-color="#fde68a" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#0b1024" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="nebulaGold" cx="18%" cy="24%" r="36%">
-      <stop offset="0%" stop-color="#efc683" stop-opacity="0.09" />
-      <stop offset="100%" stop-color="#060b14" stop-opacity="0" />
+    <radialGradient id="nebulaAurora" cx="80%" cy="50%" r="46%">
+      <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.22" />
+      <stop offset="50%" stop-color="#c4b5fd" stop-opacity="0.11" />
+      <stop offset="100%" stop-color="#0b1024" stop-opacity="0" />
     </radialGradient>
     <radialGradient id="astroGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#83aaff" stop-opacity="0.15" />
-      <stop offset="50%" stop-color="#73d6c9" stop-opacity="0.05" />
-      <stop offset="100%" stop-color="#050912" stop-opacity="0" />
+      <stop offset="0%" stop-color="#c4b5fd" stop-opacity="0.18" />
+      <stop offset="55%" stop-color="#86efdb" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#0b1024" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="coreStar" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
-      <stop offset="35%" stop-color="#efc683" stop-opacity="0.65" />
-      <stop offset="100%" stop-color="#efc683" stop-opacity="0" />
+    <radialGradient id="mascotAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.28" />
+      <stop offset="55%" stop-color="#f9a8d4" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#141c3b" stop-opacity="0" />
     </radialGradient>
+    <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.88" />
+      <stop offset="45%" stop-color="#fbbf24" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="hippoBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5f3ff" />
+      <stop offset="45%" stop-color="#bfdbfe" />
+      <stop offset="100%" stop-color="#c4b5fd" />
+    </linearGradient>
+    <linearGradient id="finGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#99f6e4" />
+      <stop offset="100%" stop-color="#f9a8d4" />
+    </linearGradient>
     <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ffffff" />
-      <stop offset="58%" stop-color="#dbeafe" />
-      <stop offset="100%" stop-color="#83aaff" />
+      <stop offset="0%" stop-color="#fffbeb" />
+      <stop offset="52%" stop-color="#e0e7ff" />
+      <stop offset="100%" stop-color="#fbcfe8" />
     </linearGradient>
     <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#83aaff" stop-opacity="0.55" />
-      <stop offset="48%" stop-color="#73d6c9" stop-opacity="0.32" />
-      <stop offset="100%" stop-color="#b49cff" stop-opacity="0.48" />
+      <stop offset="0%" stop-color="#fda4af" stop-opacity="0.52" />
+      <stop offset="50%" stop-color="#93c5fd" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#86efdb" stop-opacity="0.50" />
     </linearGradient>
   </defs>
 
   <g clip-path="url(#cardClip)">
     <rect x="0" y="0" width="1200" height="356" fill="url(#bgGrad)" />
-    <rect x="0" y="0" width="1200" height="356" fill="url(#nebulaBlue)" />
-    <rect x="0" y="0" width="1200" height="356" fill="url(#nebulaGold)" />
+    <rect x="0" y="0" width="1200" height="356" fill="url(#nebulaWarm)" />
+    <rect x="0" y="0" width="1200" height="356" fill="url(#nebulaAurora)" />
 
-    <!-- Subtle starfield -->
-  <circle cx="82" cy="42" r="1.1" fill="#dbeafe" fill-opacity="0.35" />
-  <circle cx="210" cy="28" r="0.9" fill="#dbeafe" fill-opacity="0.25" />
-  <circle cx="460" cy="36" r="1.2" fill="#dbeafe" fill-opacity="0.3" />
-  <circle cx="630" cy="58" r="1.0" fill="#dbeafe" fill-opacity="0.25" />
-  <circle cx="735" cy="34" r="1.4" fill="#dbeafe" fill-opacity="0.45" />
-  <circle cx="1142" cy="46" r="1.2" fill="#dbeafe" fill-opacity="0.4" />
-  <circle cx="1168" cy="290" r="1.1" fill="#dbeafe" fill-opacity="0.35" />
-  <circle cx="710" cy="318" r="1.0" fill="#dbeafe" fill-opacity="0.3" />
-  <circle cx="520" cy="326" r="0.9" fill="#dbeafe" fill-opacity="0.22" />
-  <circle cx="160" cy="322" r="1.1" fill="#dbeafe" fill-opacity="0.25" />
-  <circle cx="38" cy="180" r="1.0" fill="#dbeafe" fill-opacity="0.28" />
-  <circle cx="760" cy="148" r="0.9" fill="#dbeafe" fill-opacity="0.24" />
-  <circle cx="1080" cy="28" r="1.0" fill="#dbeafe" fill-opacity="0.3" />
-  <circle cx="840" cy="330" r="1.2" fill="#dbeafe" fill-opacity="0.35" />
-  <circle cx="1120" cy="325" r="0.9" fill="#dbeafe" fill-opacity="0.28" />
-  <circle cx="690" cy="240" r="1.1" fill="#dbeafe" fill-opacity="0.26" />
+    <!-- Twinkling twilight starfield -->
+  <polygon points="74.0,29.5 75.1,32.9 78.5,34.0 75.1,35.1 74.0,38.5 72.9,35.1 69.5,34.0 72.9,32.9" fill="#fde68a" fill-opacity="0.72" />
+  <polygon points="672.0,40.8 673.2,44.8 677.2,46.0 673.2,47.2 672.0,51.2 670.8,47.2 666.8,46.0 670.8,44.8" fill="#fbcfe8" fill-opacity="0.78" />
+  <polygon points="742.0,291.5 743.1,294.9 746.5,296.0 743.1,297.1 742.0,300.5 740.9,297.1 737.5,296.0 740.9,294.9" fill="#93c5fd" fill-opacity="0.72" />
+  <polygon points="1152.0,49.2 1153.2,52.8 1156.8,54.0 1153.2,55.2 1152.0,58.8 1150.8,55.2 1147.2,54.0 1150.8,52.8" fill="#fde68a" fill-opacity="0.78" />
+  <polygon points="1148.0,300.0 1149.0,303.0 1152.0,304.0 1149.0,305.0 1148.0,308.0 1147.0,305.0 1144.0,304.0 1147.0,303.0" fill="#a7f3d0" fill-opacity="0.7" />
+  <polygon points="560.0,38.5 560.8,41.2 563.5,42.0 560.8,42.8 560.0,45.5 559.2,42.8 556.5,42.0 559.2,41.2" fill="#e0e7ff" fill-opacity="0.6" />
+  <circle cx="190" cy="26" r="1.2" fill="#fef3c7" fill-opacity="0.45" />
+  <circle cx="390" cy="30" r="1.0" fill="#fef3c7" fill-opacity="0.35" />
+  <circle cx="618" cy="86" r="1.1" fill="#fef3c7" fill-opacity="0.35" />
+  <circle cx="718" cy="160" r="1.2" fill="#fef3c7" fill-opacity="0.38" />
+  <circle cx="692" cy="240" r="1.0" fill="#fef3c7" fill-opacity="0.32" />
+  <circle cx="480" cy="330" r="1.1" fill="#fef3c7" fill-opacity="0.32" />
+  <circle cx="140" cy="326" r="1.2" fill="#fef3c7" fill-opacity="0.36" />
+  <circle cx="32" cy="198" r="1.0" fill="#fef3c7" fill-opacity="0.35" />
+  <circle cx="1094" cy="32" r="1.2" fill="#fef3c7" fill-opacity="0.4" />
+  <circle cx="824" cy="328" r="1.2" fill="#fef3c7" fill-opacity="0.38" />
+  <circle cx="1166" cy="178" r="1.1" fill="#fef3c7" fill-opacity="0.36" />
+  <circle cx="764" cy="72" r="1.0" fill="#fef3c7" fill-opacity="0.35" />
 
-    <!-- Subtle top highlight hairline -->
-    <line x1="56" y1="1.5" x2="540" y2="1.5" stroke="#83aaff" stroke-opacity="0.60" stroke-width="1.6" />
+    <!-- Soft top aurora highlight -->
+    <line x1="60" y1="1.5" x2="540" y2="1.5" stroke="#fbcfe8" stroke-opacity="0.55" stroke-width="1.6" />
 
-    <!-- Right-side 3D Astrolabe Memory Field -->
-<g transform="translate(948, 178) scale(0.96)">
+    <!-- Right-side Dreamy 3D Memory Constellation + Cute Star-Hippo Mascot -->
+<g transform="translate(954, 178) scale(0.96)">
 <circle cx="0" cy="0" r="168" fill="url(#astroGlow)" />
-<circle cx="0" cy="0" r="150" fill="none" stroke="#b49cff" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="2 6" />
-<circle cx="0" cy="0" r="134" fill="none" stroke="#83aaff" stroke-opacity="0.26" stroke-width="1" />
-<circle cx="0" cy="0" r="122" fill="none" stroke="#73d6c9" stroke-opacity="0.16" stroke-width="0.8" />
-<circle cx="0" cy="0" r="108" fill="none" stroke="#83aaff" stroke-opacity="0.10" stroke-width="0.7" stroke-dasharray="1.5 4.5" />
-<line x1="124.0" y1="0.0" x2="134.0" y2="0.0" stroke="#9bb8ff" stroke-opacity="0.42" stroke-width="1.0" />
-<line x1="123.3" y1="13.0" x2="127.8" y2="13.4" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="121.3" y1="25.8" x2="125.7" y2="26.7" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="117.9" y1="38.3" x2="122.2" y2="39.7" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="113.3" y1="50.4" x2="117.4" y2="52.3" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="107.4" y1="62.0" x2="116.0" y2="67.0" stroke="#9bb8ff" stroke-opacity="0.42" stroke-width="1.0" />
-<line x1="100.3" y1="72.9" x2="104.0" y2="75.5" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="92.1" y1="83.0" x2="95.5" y2="86.0" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="83.0" y1="92.1" x2="86.0" y2="95.5" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="72.9" y1="100.3" x2="75.5" y2="104.0" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="62.0" y1="107.4" x2="67.0" y2="116.0" stroke="#9bb8ff" stroke-opacity="0.42" stroke-width="1.0" />
-<line x1="50.4" y1="113.3" x2="52.3" y2="117.4" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="38.3" y1="117.9" x2="39.7" y2="122.2" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="25.8" y1="121.3" x2="26.7" y2="125.7" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="13.0" y1="123.3" x2="13.4" y2="127.8" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="0.0" y1="124.0" x2="0.0" y2="134.0" stroke="#9bb8ff" stroke-opacity="0.42" stroke-width="1.0" />
-<line x1="-13.0" y1="123.3" x2="-13.4" y2="127.8" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="-25.8" y1="121.3" x2="-26.7" y2="125.7" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="-38.3" y1="117.9" x2="-39.7" y2="122.2" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="-50.4" y1="113.3" x2="-52.3" y2="117.4" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="-62.0" y1="107.4" x2="-67.0" y2="116.0" stroke="#9bb8ff" stroke-opacity="0.42" stroke-width="1.0" />
-<line x1="-72.9" y1="100.3" x2="-75.5" y2="104.0" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="-83.0" y1="92.1" x2="-86.0" y2="95.5" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="-92.1" y1="83.0" x2="-95.5" y2="86.0" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="-100.3" y1="72.9" x2="-104.0" y2="75.5" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="-107.4" y1="62.0" x2="-116.0" y2="67.0" stroke="#9bb8ff" stroke-opacity="0.42" stroke-width="1.0" />
-<line x1="-113.3" y1="50.4" x2="-117.4" y2="52.3" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="-117.9" y1="38.3" x2="-122.2" y2="39.7" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="-121.3" y1="25.8" x2="-125.7" y2="26.7" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="-123.3" y1="13.0" x2="-127.8" y2="13.4" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="-124.0" y1="0.0" x2="-134.0" y2="0.0" stroke="#9bb8ff" stroke-opacity="0.42" stroke-width="1.0" />
-<line x1="-123.3" y1="-13.0" x2="-127.8" y2="-13.4" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="-121.3" y1="-25.8" x2="-125.7" y2="-26.7" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="-117.9" y1="-38.3" x2="-122.2" y2="-39.7" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="-113.3" y1="-50.4" x2="-117.4" y2="-52.3" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="-107.4" y1="-62.0" x2="-116.0" y2="-67.0" stroke="#9bb8ff" stroke-opacity="0.42" stroke-width="1.0" />
-<line x1="-100.3" y1="-72.9" x2="-104.0" y2="-75.5" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="-92.1" y1="-83.0" x2="-95.5" y2="-86.0" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="-83.0" y1="-92.1" x2="-86.0" y2="-95.5" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="-72.9" y1="-100.3" x2="-75.5" y2="-104.0" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="-62.0" y1="-107.4" x2="-67.0" y2="-116.0" stroke="#9bb8ff" stroke-opacity="0.42" stroke-width="1.0" />
-<line x1="-50.4" y1="-113.3" x2="-52.3" y2="-117.4" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="-38.3" y1="-117.9" x2="-39.7" y2="-122.2" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="-25.8" y1="-121.3" x2="-26.7" y2="-125.7" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="-13.0" y1="-123.3" x2="-13.4" y2="-127.8" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="-0.0" y1="-124.0" x2="-0.0" y2="-134.0" stroke="#9bb8ff" stroke-opacity="0.42" stroke-width="1.0" />
-<line x1="13.0" y1="-123.3" x2="13.4" y2="-127.8" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="25.8" y1="-121.3" x2="26.7" y2="-125.7" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="38.3" y1="-117.9" x2="39.7" y2="-122.2" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="50.4" y1="-113.3" x2="52.3" y2="-117.4" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="62.0" y1="-107.4" x2="67.0" y2="-116.0" stroke="#9bb8ff" stroke-opacity="0.42" stroke-width="1.0" />
-<line x1="72.9" y1="-100.3" x2="75.5" y2="-104.0" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="83.0" y1="-92.1" x2="86.0" y2="-95.5" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="92.1" y1="-83.0" x2="95.5" y2="-86.0" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="100.3" y1="-72.9" x2="104.0" y2="-75.5" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="107.4" y1="-62.0" x2="116.0" y2="-67.0" stroke="#9bb8ff" stroke-opacity="0.42" stroke-width="1.0" />
-<line x1="113.3" y1="-50.4" x2="117.4" y2="-52.3" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="117.9" y1="-38.3" x2="122.2" y2="-39.7" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="121.3" y1="-25.8" x2="125.7" y2="-26.7" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<line x1="123.3" y1="-13.0" x2="127.8" y2="-13.4" stroke="#9bb8ff" stroke-opacity="0.16" stroke-width="0.75" />
-<path d="M -98 -98 A 138 138 0 0 1 64 -122" fill="none" stroke="#83aaff" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round" />
-<path d="M 118 68 A 136 136 0 0 1 -58 123" fill="none" stroke="#73d6c9" stroke-opacity="0.48" stroke-width="1.6" stroke-linecap="round" />
-<path d="M -135 28 A 138 138 0 0 1 -118 -72" fill="none" stroke="#efc683" stroke-opacity="0.35" stroke-width="1.3" stroke-linecap="round" />
-<ellipse cx="0" cy="-54" rx="84" ry="22" fill="#83aaff" fill-opacity="0.06" stroke="#83aaff" stroke-opacity="0.58" stroke-width="1.2" />
-<ellipse cx="0" cy="-54" rx="58" ry="14" fill="none" stroke="#83aaff" stroke-opacity="0.22" stroke-width="0.7" stroke-dasharray="2 3" />
-<ellipse cx="0" cy="0" rx="96" ry="25" fill="#efc683" fill-opacity="0.05" stroke="#efc683" stroke-opacity="0.55" stroke-width="1.2" />
-<ellipse cx="0" cy="0" rx="64" ry="16" fill="none" stroke="#efc683" stroke-opacity="0.20" stroke-width="0.7" stroke-dasharray="2 3" />
-<ellipse cx="0" cy="54" rx="84" ry="22" fill="#73d6c9" fill-opacity="0.06" stroke="#73d6c9" stroke-opacity="0.58" stroke-width="1.2" />
-<ellipse cx="0" cy="54" rx="58" ry="14" fill="none" stroke="#73d6c9" stroke-opacity="0.22" stroke-width="0.7" stroke-dasharray="2 3" />
-<line x1="-62" y1="-56" x2="-70" y2="2" stroke="#83aaff" stroke-opacity="0.34" stroke-width="0.95" />
-<line x1="-26" y1="-68" x2="0" y2="0" stroke="#83aaff" stroke-opacity="0.42" stroke-width="0.95" />
-<line x1="18" y1="-66" x2="0" y2="0" stroke="#efc683" stroke-opacity="0.38" stroke-width="0.95" />
-<line x1="18" y1="-66" x2="34" y2="-10" stroke="#83aaff" stroke-opacity="0.3" stroke-width="0.95" />
-<line x1="56" y1="-52" x2="68" y2="6" stroke="#83aaff" stroke-opacity="0.32" stroke-width="0.95" />
-<line x1="-8" y1="-42" x2="-28" y2="12" stroke="#9bb8ff" stroke-opacity="0.34" stroke-width="0.95" />
-<line x1="38" y1="-44" x2="34" y2="-10" stroke="#83aaff" stroke-opacity="0.28" stroke-width="0.95" />
-<line x1="0" y1="0" x2="-18" y2="66" stroke="#73d6c9" stroke-opacity="0.4" stroke-width="0.95" />
-<line x1="0" y1="0" x2="22" y2="64" stroke="#73d6c9" stroke-opacity="0.38" stroke-width="0.95" />
-<line x1="-28" y1="12" x2="-56" y2="52" stroke="#efc683" stroke-opacity="0.3" stroke-width="0.95" />
-<line x1="34" y1="-10" x2="58" y2="50" stroke="#73d6c9" stroke-opacity="0.32" stroke-width="0.95" />
-<line x1="-70" y1="2" x2="-36" y2="44" stroke="#73d6c9" stroke-opacity="0.24" stroke-width="0.95" />
-<line x1="68" y1="6" x2="22" y2="64" stroke="#73d6c9" stroke-opacity="0.26" stroke-width="0.95" />
-<line x1="-8" y1="-42" x2="2" y2="42" stroke="#83aaff" stroke-opacity="0.22" stroke-width="0.95" />
-<line x1="-62" y1="-56" x2="-26" y2="-68" stroke="#83aaff" stroke-opacity="0.35" stroke-width="0.95" />
-<line x1="-26" y1="-68" x2="18" y2="-66" stroke="#83aaff" stroke-opacity="0.35" stroke-width="0.95" />
-<line x1="18" y1="-66" x2="56" y2="-52" stroke="#83aaff" stroke-opacity="0.3" stroke-width="0.95" />
-<line x1="-70" y1="2" x2="-28" y2="12" stroke="#efc683" stroke-opacity="0.28" stroke-width="0.95" />
-<line x1="-28" y1="12" x2="0" y2="0" stroke="#efc683" stroke-opacity="0.42" stroke-width="0.95" />
-<line x1="0" y1="0" x2="34" y2="-10" stroke="#efc683" stroke-opacity="0.4" stroke-width="0.95" />
-<line x1="-56" y1="52" x2="-18" y2="66" stroke="#73d6c9" stroke-opacity="0.32" stroke-width="0.95" />
-<line x1="-18" y1="66" x2="22" y2="64" stroke="#73d6c9" stroke-opacity="0.35" stroke-width="0.95" />
-<line x1="22" y1="64" x2="58" y2="50" stroke="#73d6c9" stroke-opacity="0.3" stroke-width="0.95" />
-<circle cx="-62" cy="-56" r="5.5" fill="#83aaff" fill-opacity="0.18" />
-<circle cx="-62" cy="-56" r="2.6" fill="#cfe0ff" stroke="#83aaff" stroke-width="0.9" />
-<circle cx="-26" cy="-68" r="5.5" fill="#83aaff" fill-opacity="0.18" />
-<circle cx="-26" cy="-68" r="2.6" fill="#cfe0ff" stroke="#83aaff" stroke-width="0.9" />
-<circle cx="18" cy="-66" r="5.5" fill="#83aaff" fill-opacity="0.18" />
-<circle cx="18" cy="-66" r="2.6" fill="#cfe0ff" stroke="#83aaff" stroke-width="0.9" />
-<circle cx="56" cy="-52" r="5.5" fill="#83aaff" fill-opacity="0.18" />
-<circle cx="56" cy="-52" r="2.6" fill="#cfe0ff" stroke="#83aaff" stroke-width="0.9" />
-<circle cx="-8" cy="-42" r="5.5" fill="#83aaff" fill-opacity="0.18" />
-<circle cx="-8" cy="-42" r="2.6" fill="#cfe0ff" stroke="#83aaff" stroke-width="0.9" />
-<circle cx="38" cy="-44" r="5.5" fill="#83aaff" fill-opacity="0.18" />
-<circle cx="38" cy="-44" r="2.6" fill="#cfe0ff" stroke="#83aaff" stroke-width="0.9" />
-<polygon points="-70,-2.2 -65.8,2 -70,6.2 -74.2,2" fill="#efc683" fill-opacity="0.92" />
-<polygon points="-28,7.8 -23.8,12 -28,16.2 -32.2,12" fill="#efc683" fill-opacity="0.92" />
-<circle cx="0" cy="0" r="16" fill="url(#coreStar)" />
-<circle cx="0" cy="0" r="4.5" fill="#fff7e6" />
-<polygon points="34,-14.2 38.2,-10 34,-5.8 29.8,-10" fill="#efc683" fill-opacity="0.92" />
-<polygon points="68,1.7999999999999998 72.2,6 68,10.2 63.8,6" fill="#efc683" fill-opacity="0.92" />
-<polygon points="-14,-16.2 -9.8,-12 -14,-7.8 -18.2,-12" fill="#efc683" fill-opacity="0.92" />
-<circle cx="-56" cy="52" r="5.5" fill="#73d6c9" fill-opacity="0.18" />
-<circle cx="-56" cy="52" r="2.6" fill="#d4fff9" stroke="#73d6c9" stroke-width="0.9" />
-<circle cx="-18" cy="66" r="5.5" fill="#73d6c9" fill-opacity="0.18" />
-<circle cx="-18" cy="66" r="2.6" fill="#d4fff9" stroke="#73d6c9" stroke-width="0.9" />
-<circle cx="22" cy="64" r="5.5" fill="#73d6c9" fill-opacity="0.18" />
-<circle cx="22" cy="64" r="2.6" fill="#d4fff9" stroke="#73d6c9" stroke-width="0.9" />
-<circle cx="58" cy="50" r="5.5" fill="#73d6c9" fill-opacity="0.18" />
-<circle cx="58" cy="50" r="2.6" fill="#d4fff9" stroke="#73d6c9" stroke-width="0.9" />
-<circle cx="2" cy="42" r="5.5" fill="#73d6c9" fill-opacity="0.18" />
-<circle cx="2" cy="42" r="2.6" fill="#d4fff9" stroke="#73d6c9" stroke-width="0.9" />
-<circle cx="-36" cy="44" r="5.5" fill="#73d6c9" fill-opacity="0.18" />
-<circle cx="-36" cy="44" r="2.6" fill="#d4fff9" stroke="#73d6c9" stroke-width="0.9" />
-<circle cx="-132" cy="-72" r="11" fill="#b49cff" fill-opacity="0.18" />
-<circle cx="-132" cy="-72" r="4.2" fill="#e9dfff" stroke="#b49cff" stroke-width="1.2" />
-<circle cx="104" cy="-108" r="11" fill="#b49cff" fill-opacity="0.18" />
-<circle cx="104" cy="-108" r="4.2" fill="#e9dfff" stroke="#b49cff" stroke-width="1.2" />
-<circle cx="-136" cy="62" r="11" fill="#b49cff" fill-opacity="0.18" />
-<circle cx="-136" cy="62" r="4.2" fill="#e9dfff" stroke="#b49cff" stroke-width="1.2" />
-<circle cx="118" cy="92" r="11" fill="#b49cff" fill-opacity="0.18" />
-<circle cx="118" cy="92" r="4.2" fill="#e9dfff" stroke="#b49cff" stroke-width="1.2" />
-<line x1="86" y1="-54" x2="96" y2="-54" stroke="#83aaff" stroke-opacity="0.55" stroke-width="1" />
-<text x="100" y="-50.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="700" letter-spacing="0.8" fill="#83aaff" fill-opacity="0.88">PERSISTENT</text>
-<line x1="96" y1="0" x2="106" y2="0" stroke="#efc683" stroke-opacity="0.55" stroke-width="1" />
-<text x="110" y="3.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="700" letter-spacing="0.8" fill="#efc683" fill-opacity="0.88">PINNED</text>
-<line x1="86" y1="54" x2="96" y2="54" stroke="#73d6c9" stroke-opacity="0.55" stroke-width="1" />
-<text x="100" y="57.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="8.5" font-weight="700" letter-spacing="0.8" fill="#73d6c9" fill-opacity="0.88">FORGETTING</text>
+<circle cx="0" cy="0" r="144" fill="none" stroke="#d8b4fe" stroke-opacity="0.26" stroke-width="1.1" stroke-dasharray="2 6" />
+<circle cx="0" cy="0" r="128" fill="none" stroke="#93c5fd" stroke-opacity="0.24" stroke-width="1" />
+<circle cx="0" cy="0" r="118" fill="none" stroke="#86efdb" stroke-opacity="0.16" stroke-width="0.8" />
+<path d="M -92 -92 A 130 130 0 0 1 68 -111" fill="none" stroke="#93c5fd" stroke-opacity="0.58" stroke-width="1.8" stroke-linecap="round" />
+<path d="M 110 68 A 129 129 0 0 1 -58 115" fill="none" stroke="#86efdb" stroke-opacity="0.52" stroke-width="1.8" stroke-linecap="round" />
+<path d="M -126 30 A 130 130 0 0 1 -112 -66" fill="none" stroke="#fda4af" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round" />
+<ellipse cx="0" cy="-50" rx="80" ry="20" fill="#93c5fd" fill-opacity="0.08" stroke="#93c5fd" stroke-opacity="0.62" stroke-width="1.2" />
+<ellipse cx="0" cy="2" rx="92" ry="24" fill="#fde68a" fill-opacity="0.07" stroke="#fcd34d" stroke-opacity="0.58" stroke-width="1.2" />
+<ellipse cx="0" cy="54" rx="80" ry="20" fill="#86efdb" fill-opacity="0.08" stroke="#5eead4" stroke-opacity="0.60" stroke-width="1.2" />
+<line x1="-58" y1="-52" x2="-66" y2="4" stroke="#93c5fd" stroke-opacity="0.36" stroke-width="1.0" />
+<line x1="-22" y1="-62" x2="0" y2="2" stroke="#93c5fd" stroke-opacity="0.34" stroke-width="1.0" />
+<line x1="24" y1="-60" x2="32" y2="-8" stroke="#fcd34d" stroke-opacity="0.38" stroke-width="1.0" />
+<line x1="54" y1="-48" x2="64" y2="6" stroke="#93c5fd" stroke-opacity="0.34" stroke-width="1.0" />
+<line x1="-4" y1="-38" x2="-26" y2="14" stroke="#c4b5fd" stroke-opacity="0.36" stroke-width="1.0" />
+<line x1="-26" y1="14" x2="-52" y2="52" stroke="#fcd34d" stroke-opacity="0.32" stroke-width="1.0" />
+<line x1="-26" y1="14" x2="-16" y2="64" stroke="#5eead4" stroke-opacity="0.36" stroke-width="1.0" />
+<line x1="32" y1="-8" x2="22" y2="62" stroke="#5eead4" stroke-opacity="0.36" stroke-width="1.0" />
+<line x1="64" y1="6" x2="54" y2="48" stroke="#5eead4" stroke-opacity="0.34" stroke-width="1.0" />
+<line x1="-58" y1="-52" x2="-22" y2="-62" stroke="#93c5fd" stroke-opacity="0.36" stroke-width="1.0" />
+<line x1="-22" y1="-62" x2="24" y2="-60" stroke="#93c5fd" stroke-opacity="0.36" stroke-width="1.0" />
+<line x1="24" y1="-60" x2="54" y2="-48" stroke="#93c5fd" stroke-opacity="0.32" stroke-width="1.0" />
+<line x1="-52" y1="52" x2="-16" y2="64" stroke="#5eead4" stroke-opacity="0.34" stroke-width="1.0" />
+<line x1="-16" y1="64" x2="22" y2="62" stroke="#5eead4" stroke-opacity="0.36" stroke-width="1.0" />
+<line x1="22" y1="62" x2="54" y2="48" stroke="#5eead4" stroke-opacity="0.32" stroke-width="1.0" />
+<circle cx="-58" cy="-52" r="6" fill="#93c5fd" fill-opacity="0.22" />
+<circle cx="-58" cy="-52" r="2.8" fill="#eff6ff" stroke="#93c5fd" stroke-width="0.9" />
+<circle cx="-22" cy="-62" r="6" fill="#93c5fd" fill-opacity="0.22" />
+<circle cx="-22" cy="-62" r="2.8" fill="#eff6ff" stroke="#93c5fd" stroke-width="0.9" />
+<circle cx="24" cy="-60" r="6" fill="#93c5fd" fill-opacity="0.22" />
+<circle cx="24" cy="-60" r="2.8" fill="#eff6ff" stroke="#93c5fd" stroke-width="0.9" />
+<circle cx="54" cy="-48" r="6" fill="#93c5fd" fill-opacity="0.22" />
+<circle cx="54" cy="-48" r="2.8" fill="#eff6ff" stroke="#93c5fd" stroke-width="0.9" />
+<circle cx="-4" cy="-38" r="6" fill="#93c5fd" fill-opacity="0.22" />
+<circle cx="-4" cy="-38" r="2.8" fill="#eff6ff" stroke="#93c5fd" stroke-width="0.9" />
+<circle cx="-66" cy="4" r="6.5" fill="#fde68a" fill-opacity="0.22" />
+<polygon points="-66.0,-1.2 -64.8,2.8 -60.8,4.0 -64.8,5.2 -66.0,9.2 -67.2,5.2 -71.2,4.0 -67.2,2.8" fill="#fef3c7" fill-opacity="0.95" />
+<circle cx="-26" cy="14" r="6.5" fill="#fde68a" fill-opacity="0.22" />
+<polygon points="-26.0,8.8 -24.8,12.8 -20.8,14.0 -24.8,15.2 -26.0,19.2 -27.2,15.2 -31.2,14.0 -27.2,12.8" fill="#fef3c7" fill-opacity="0.95" />
+<circle cx="32" cy="-8" r="6.5" fill="#fde68a" fill-opacity="0.22" />
+<polygon points="32.0,-13.2 33.2,-9.2 37.2,-8.0 33.2,-6.8 32.0,-2.8 30.8,-6.8 26.8,-8.0 30.8,-9.2" fill="#fef3c7" fill-opacity="0.95" />
+<circle cx="64" cy="6" r="6.5" fill="#fde68a" fill-opacity="0.22" />
+<polygon points="64.0,0.8 65.2,4.8 69.2,6.0 65.2,7.2 64.0,11.2 62.8,7.2 58.8,6.0 62.8,4.8" fill="#fef3c7" fill-opacity="0.95" />
+<circle cx="-52" cy="52" r="6" fill="#5eead4" fill-opacity="0.22" />
+<circle cx="-52" cy="52" r="2.8" fill="#f0fdfa" stroke="#5eead4" stroke-width="0.9" />
+<circle cx="-16" cy="64" r="6" fill="#5eead4" fill-opacity="0.22" />
+<circle cx="-16" cy="64" r="2.8" fill="#f0fdfa" stroke="#5eead4" stroke-width="0.9" />
+<circle cx="22" cy="62" r="6" fill="#5eead4" fill-opacity="0.22" />
+<circle cx="22" cy="62" r="2.8" fill="#f0fdfa" stroke="#5eead4" stroke-width="0.9" />
+<circle cx="54" cy="48" r="6" fill="#5eead4" fill-opacity="0.22" />
+<circle cx="54" cy="48" r="2.8" fill="#f0fdfa" stroke="#5eead4" stroke-width="0.9" />
+<circle cx="4" cy="42" r="6" fill="#5eead4" fill-opacity="0.22" />
+<circle cx="4" cy="42" r="2.8" fill="#f0fdfa" stroke="#5eead4" stroke-width="0.9" />
+<g transform="translate(4, 2) scale(0.92)">
+  <!-- Soft warm aura behind mascot -->
+  <circle cx="0" cy="4" r="54" fill="url(#mascotAura)" />
+
+  <!-- Cute translucent mint-aurora fairy fin on the back -->
+  <path d="M 16 -8 C 36 -18, 44 -4, 34 8 C 40 16, 32 28, 16 20 Z"
+        fill="url(#finGrad)" fill-opacity="0.82" stroke="#a7f3d0" stroke-opacity="0.7" stroke-width="1.2" />
+  <path d="M 20 -2 Q 30 -5, 32 2 M 20 8 Q 30 9, 30 16"
+        fill="none" stroke="#ecfdf5" stroke-opacity="0.55" stroke-width="1" stroke-linecap="round" />
+
+  <!-- Tiny crown / head crest fins -->
+  <path d="M -2 -38 C 4 -50, 14 -48, 12 -36 C 19 -44, 26 -38, 19 -28"
+        fill="url(#finGrad)" fill-opacity="0.88" stroke="#fde68a" stroke-opacity="0.55" stroke-width="1" stroke-linecap="round" />
+
+  <!-- Chibi seahorse body (smooth plump head, gentle snout, round belly, curled tail) -->
+  <path d="M -16 -24
+           C -16 -40, 10 -44, 18 -30
+           C 25 -18, 22 -2, 20 12
+           C 18 28, 8 44, -8 46
+           C -22 48, -28 38, -24 29
+           C -21 22, -12 22, -10 28
+           C -9 32, -13 35, -16 33
+           C -15 38, -8 39, -3 35
+           C 4 30, 5 19, -2 12
+           C -10 4, -14 -2, -12 -10
+           C -16 -10, -26 -8, -30 -12
+           C -33 -15, -31 -21, -26 -21
+           C -22 -21, -18 -20, -16 -24 Z"
+        fill="url(#hippoBody)" stroke="#e0e7ff" stroke-opacity="0.78" stroke-width="1.4" stroke-linejoin="round" />
+
+  <!-- Soft creamy belly highlight -->
+  <path d="M -9 -6 C -11 4, -6 14, 1 20 C 6 14, 7 2, 1 -7 C -3 -10, -7 -10, -9 -6 Z"
+        fill="#fff7ed" fill-opacity="0.34" />
+
+  <!-- Cute belly stripes (subtle & sweet) -->
+  <path d="M -7 2 Q -2 4, 3 2 M -5 9 Q 0 11, 4 9 M -2 15 Q 1 16, 4 14"
+        fill="none" stroke="#c4b5fd" stroke-opacity="0.48" stroke-width="1.2" stroke-linecap="round" />
+
+  <!-- Big sparkling kawaii eye -->
+  <circle cx="-4" cy="-22" r="5.6" fill="#1e1b4b" />
+  <circle cx="-6" cy="-24" r="2.1" fill="#ffffff" />
+  <circle cx="-2.2" cy="-20.2" r="1.0" fill="#fef08a" />
+
+  <!-- Soft rosy blush cheek -->
+  <ellipse cx="4.5" cy="-14.5" rx="4.8" ry="2.7" fill="#fda4af" fill-opacity="0.72" />
+
+  <!-- Tiny happy smile -->
+  <path d="M -15 -14.5 Q -12 -12, -9.5 -14.5" fill="none" stroke="#312e81" stroke-opacity="0.75" stroke-width="1.3" stroke-linecap="round" />
+
+  <!-- Glowing warm golden memory star cradled near belly/tail -->
+  <g transform="translate(-26, 6)">
+    <circle cx="0" cy="0" r="16" fill="url(#starGlow)" />
+    <path d="M 0 -10 L 2.8 -3.2 L 10 -2.4 L 4.5 2.4 L 6.2 9.4 L 0 5.6 L -6.2 9.4 L -4.5 2.4 L -10 -2.4 L -2.8 -3.2 Z"
+          fill="#fef3c7" stroke="#fbbf24" stroke-width="0.9" stroke-linejoin="round" />
+  </g>
+
+  <!-- Tiny floating sparkles around the mascot -->
+  <polygon points="26.0,-39.5 27.3,-35.3 31.5,-34.0 27.3,-32.7 26.0,-28.5 24.7,-32.7 20.5,-34.0 24.7,-35.3" fill="#fde68a" fill-opacity="0.92" />
+  <polygon points="-34.0,-32.2 -33.0,-29.0 -29.8,-28.0 -33.0,-27.0 -34.0,-23.8 -35.0,-27.0 -38.2,-28.0 -35.0,-29.0" fill="#fbcfe8" fill-opacity="0.85" />
+  <polygon points="34.0,24.0 35.0,27.0 38.0,28.0 35.0,29.0 34.0,32.0 33.0,29.0 30.0,28.0 33.0,27.0" fill="#a7f3d0" fill-opacity="0.85" />
+</g>
+<circle cx="-124" cy="-72" r="11" fill="#d8b4fe" fill-opacity="0.22" />
+<circle cx="-124" cy="-72" r="4.0" fill="#fdf4ff" stroke="#d8b4fe" stroke-width="1.2" />
+<circle cx="96" cy="-106" r="11" fill="#f9a8d4" fill-opacity="0.22" />
+<circle cx="96" cy="-106" r="4.0" fill="#fdf4ff" stroke="#f9a8d4" stroke-width="1.2" />
+<circle cx="-128" cy="60" r="11" fill="#d8b4fe" fill-opacity="0.22" />
+<circle cx="-128" cy="60" r="4.0" fill="#fdf4ff" stroke="#d8b4fe" stroke-width="1.2" />
+<circle cx="112" cy="88" r="11" fill="#f9a8d4" fill-opacity="0.22" />
+<circle cx="112" cy="88" r="4.0" fill="#fdf4ff" stroke="#f9a8d4" stroke-width="1.2" />
+<line x1="84" y1="-50" x2="94" y2="-50" stroke="#93c5fd" stroke-opacity="0.58" stroke-width="1" />
+<text x="98" y="-46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" fill="#93c5fd" fill-opacity="0.92">星辰恒亮</text>
+<line x1="92" y1="2" x2="102" y2="2" stroke="#fde68a" stroke-opacity="0.58" stroke-width="1" />
+<text x="106" y="6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" fill="#fde68a" fill-opacity="0.92">珍藏星匣</text>
+<line x1="84" y1="54" x2="94" y2="54" stroke="#86efdb" stroke-opacity="0.58" stroke-width="1" />
+<text x="98" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" fill="#86efdb" fill-opacity="0.92">潮汐记忆</text>
 </g>
 
     <!-- Left Eyebrow Pill -->
-    <g transform="translate(56, 48)">
-      <rect x="0" y="0" width="294" height="28" rx="14" fill="#0f1c33" fill-opacity="0.88" stroke="#73d6c9" stroke-opacity="0.42" stroke-width="1" />
-      <circle cx="15" cy="14" r="3.5" fill="#73d6c9" />
-      <text x="27" y="18" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700" letter-spacing="0.8" fill="#73d6c9">DEEPSEEK HARNESS · 官方长期记忆插件</text>
+    <g transform="translate(56, 46)">
+      <rect x="0" y="0" width="320" height="29" rx="14.5" fill="#1a2244" fill-opacity="0.86" stroke="#fde68a" stroke-opacity="0.45" stroke-width="1.1" />
+      <polygon points="16.0,9.3 17.2,13.3 21.2,14.5 17.2,15.7 16.0,19.7 14.8,15.7 10.8,14.5 14.8,13.3" fill="#fde68a" fill-opacity="0.95" />
+      <text x="29" y="18.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="0.4" fill="#fef3c7">DEEPSEEK HARNESS · 会记住你的本地记忆伙伴</text>
     </g>
 
-    <!-- Main Hero Title + Version Pill -->
-    <text x="54" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="62" font-weight="800" letter-spacing="-1.0" fill="url(#titleGrad)">叙界记忆</text>
-    <g transform="translate(326, 122)">
-      <rect x="0" y="0" width="74" height="28" rx="8" fill="#16223a" stroke="#efc683" stroke-opacity="0.58" stroke-width="1" />
-      <text x="37" y="18.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#efc683">v1.1.19</text>
+    <!-- Main Hero Title + Warm Version Pill -->
+    <text x="54" y="155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="62" font-weight="800" letter-spacing="-0.8" fill="url(#titleGrad)">叙界记忆</text>
+    <g transform="translate(324, 120)">
+      <rect x="0" y="0" width="76" height="29" rx="14.5" fill="#231f42" stroke="#fda4af" stroke-opacity="0.65" stroke-width="1.1" />
+      <text x="38" y="19" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#fecdd3">v1.1.19</text>
     </g>
-  <text x="414" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="700" letter-spacing="2.2" fill="#83aaff" fill-opacity="0.72">XUJIE MEMORY</text>
+  <text x="414" y="150" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="700" letter-spacing="2.2" fill="#c4b5fd" fill-opacity="0.85">XUJIE MEMORY</text>
 
-    <!-- Two-line Subtitle -->
-    <text x="56" y="204" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="17.5" font-weight="500" fill="#cbd5e1">给对话一座可以回看的记忆空间 · 由 hippo-proxy 零向量库内核驱动</text>
-    <text x="56" y="233" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="400" fill="#94a3b8">原生侧栏三维星图 · 前缀缓存友好装配 · 内置 Windows x64 运行时</text>
+    <!-- Poetic Quote + Warm Subtitle -->
+    <text x="54" y="204" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="19.5" font-weight="700" fill="#fef3c7">「让记忆自然涌现，让 AI 的长度不止于上下文。」</text>
+    <text x="56" y="236" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="14.6" font-weight="400" fill="#cbd5e1">记住你提过的偏好、故事与约定，也懂得温柔遗忘；在你想起时，于三维星海里为你亮起。</text>
 
-    <!-- Bottom Metric Chips -->
-  <g transform="translate(56, 272)">
-    <rect x="0" y="0" width="142" height="34" rx="17" fill="#0d172c" fill-opacity="0.92" stroke="#83aaff" stroke-opacity="0.42" stroke-width="1" />
-    <circle cx="16" cy="17" r="3.8" fill="#83aaff" />
-    <text x="28" y="21.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e2e8f0">100% 200轮召回</text>
+    <!-- Bottom Warm Pills -->
+  <g transform="translate(56, 274)">
+    <rect x="0" y="0" width="132" height="34" rx="17" fill="#131b36" fill-opacity="0.88" stroke="#93c5fd" stroke-opacity="0.46" stroke-width="1.1" />
+    <circle cx="16" cy="17" r="3.8" fill="#93c5fd" />
+    <text x="28" y="21.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f1f5f9">记下珍贵瞬间</text>
   </g>
-  <g transform="translate(210, 272)">
-    <rect x="0" y="0" width="142" height="34" rx="17" fill="#0d172c" fill-opacity="0.92" stroke="#efc683" stroke-opacity="0.42" stroke-width="1" />
-    <circle cx="16" cy="17" r="3.8" fill="#efc683" />
-    <text x="28" y="21.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e2e8f0">省 83.1% Token</text>
+  <g transform="translate(200, 274)">
+    <rect x="0" y="0" width="142" height="34" rx="17" fill="#131b36" fill-opacity="0.88" stroke="#fde68a" stroke-opacity="0.46" stroke-width="1.1" />
+    <circle cx="16" cy="17" r="3.8" fill="#fde68a" />
+    <text x="28" y="21.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f1f5f9">温柔遗忘不丢失</text>
   </g>
-  <g transform="translate(364, 272)">
-    <rect x="0" y="0" width="146" height="34" rx="17" fill="#0d172c" fill-opacity="0.92" stroke="#73d6c9" stroke-opacity="0.42" stroke-width="1" />
-    <circle cx="16" cy="17" r="3.8" fill="#73d6c9" />
-    <text x="28" y="21.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e2e8f0">峰值 59 MB 内存</text>
+  <g transform="translate(354, 274)">
+    <rect x="0" y="0" width="132" height="34" rx="17" fill="#131b36" fill-opacity="0.88" stroke="#86efdb" stroke-opacity="0.46" stroke-width="1.1" />
+    <circle cx="16" cy="17" r="3.8" fill="#86efdb" />
+    <text x="28" y="21.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f1f5f9">侧栏三维星图</text>
   </g>
-  <g transform="translate(522, 272)">
-    <rect x="0" y="0" width="128" height="34" rx="17" fill="#0d172c" fill-opacity="0.92" stroke="#b49cff" stroke-opacity="0.42" stroke-width="1" />
-    <circle cx="16" cy="17" r="3.8" fill="#b49cff" />
-    <text x="28" y="21.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e2e8f0">0 次挂机调用</text>
+  <g transform="translate(498, 274)">
+    <rect x="0" y="0" width="136" height="34" rx="17" fill="#131b36" fill-opacity="0.88" stroke="#f9a8d4" stroke-opacity="0.46" stroke-width="1.1" />
+    <circle cx="16" cy="17" r="3.8" fill="#f9a8d4" />
+    <text x="28" y="21.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f1f5f9">100% 住在本地</text>
   </g>
   </g>
 
-  <!-- Crisp outer border -->
-  <rect x="1" y="1" width="1198" height="354" rx="20" fill="none" stroke="url(#borderGrad)" stroke-width="1.5" />
+  <rect x="1" y="1" width="1198" height="354" rx="22" fill="none" stroke="url(#borderGrad)" stroke-width="1.5" />
 </svg>

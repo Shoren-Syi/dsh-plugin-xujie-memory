@@ -1,54 +1,56 @@
 <div align="center">
 
-<img src="docs/assets/hero-banner-zh.svg" alt="叙界记忆 — DeepSeek Harness 官方长期记忆插件，由 hippo-proxy 零向量库内核驱动" width="100%" />
+<img src="docs/assets/hero-banner-zh.svg" alt="叙界记忆 — 让记忆自然涌现，让 AI 的长度不止于上下文" width="100%" />
 
 <br />
 
 # 叙界记忆 1.1.19
 
-**DeepSeek Harness (DSH) 官方长期记忆插件适配器 · 由 [`hippo-proxy`](https://github.com/Shoren-Syi/hippo-proxy) 零向量库内核驱动**
+**让记忆自然涌现，让 AI 的长度不止于上下文 ✨**
 
-[![CI](https://img.shields.io/github/actions/workflow/status/Shoren-Syi/dsh-plugin-xujie-memory/test.yml?branch=master&style=flat-square&label=CI&color=73d6c9)](https://github.com/Shoren-Syi/dsh-plugin-xujie-memory/actions/workflows/test.yml)
-[![npm version](https://img.shields.io/npm/v/dsh-plugin-xujie-memory?style=flat-square&color=83aaff&label=npm)](https://www.npmjs.com/package/dsh-plugin-xujie-memory)
-[![Core Kernel](https://img.shields.io/badge/kernel-hippo--proxy-efc683?style=flat-square)](https://github.com/Shoren-Syi/hippo-proxy)
-[![Platform](https://img.shields.io/badge/Windows-x64%20Bundled-b49cff?style=flat-square)](#运行环境)
-[![License: MIT](https://img.shields.io/badge/License-MIT-73d6c9?style=flat-square)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/Shoren-Syi/dsh-plugin-xujie-memory/test.yml?branch=master&style=flat-square&label=CI&color=86efdb)](https://github.com/Shoren-Syi/dsh-plugin-xujie-memory/actions/workflows/test.yml)
+[![npm version](https://img.shields.io/npm/v/dsh-plugin-xujie-memory?style=flat-square&color=93c5fd&label=npm)](https://www.npmjs.com/package/dsh-plugin-xujie-memory)
+[![Core Kernel](https://img.shields.io/badge/kernel-hippo--proxy-fde68a?style=flat-square)](https://github.com/Shoren-Syi/hippo-proxy)
+[![Platform](https://img.shields.io/badge/Windows-x64%20开箱即用-f9a8d4?style=flat-square)](#运行环境)
+[![License: MIT](https://img.shields.io/badge/License-MIT-c4b5fd?style=flat-square)](LICENSE)
 
 **简体中文** · [English](README.en.md)
 
-[记忆看板](#-三维记忆看板) · [实测效果](#实测效果) · [核心能力](#-为什么选择叙界记忆) · [系统架构](#-系统架构与四层记忆场) · [快速安装](#-60-秒快速安装) · [升级与备份](#-升级与数据备份) · [常见问题](#-常见问题)
-
-<br />
-
-给对话一座可以回看的记忆空间。<br />
-自动从对话中沉淀值得记住的事件、事实与人物，在需要时以**前缀缓存友好**的方式精准找回，并在侧栏**三维星图**里看见它们的生长与联系。
+[记忆星海](#-推开侧栏看见一座会呼吸的记忆星海) · [自然涌现](#-当记忆变成自然涌现聊天会有什么不同) · [星海架构](#-一段记忆如何自然涌现) · [实测效果](#实测效果) · [接它回家](#-60-秒把小海马接回家) · [升级与安心备份](#-你的记忆只住在你这里) · [常见问题](#-常见问题)
 
 </div>
 
+<br />
+
+> *上下文窗口总有尽头，但那些认真聊过的夜、随口提过的喜欢、还没实现的约定，不该随着滚动条滑过就彻底消失。*
+>
+> **叙界记忆**想做的，不是一台冷冰冰的检索机器——而是给你的 DeepSeek Harness (DSH) 住进一只安静的小海马 🫧。
+> 它会把对话里值得记住的瞬间轻轻接住，让重要的事恒久发光、寻常的琐事随时间温柔沉淀；当你某天突然问起 **「还记得以前……」**，记忆便会像星光一样，在恰逢其时的那一刻自然涌现。
+
 > [!TIP]
-> **非 DSH 用户 / 通用大模型开发者？**
-> 如果你需要面向任意 OpenAI 兼容模型（DeepSeek / OpenAI / Ollama / vLLM / SillyTavern）或 **Claude Code / Cursor / Codex CLI (MCP)** 的独立记忆代理与可视化图谱，请直接使用独立内核仓库与 PyPI 包：**[`Shoren-Syi/hippo-proxy`](https://github.com/Shoren-Syi/hippo-proxy)**（`pip install hippo-proxy`）。
-> 本仓库作为其 **DeepSeek Harness (DSH)** 原生插件适配器存在，内置侧栏集成、宿主生命周期守护与 Windows x64 Python 运行时。
+> **不是 DSH 用户，也想把这只小海马带给其他 AI？**
+> 如果你想为任意 OpenAI 兼容客户端（DeepSeek / OpenAI / Ollama / vLLM / SillyTavern）或 **Claude Code / Cursor / Codex CLI (MCP)** 装上同款记忆大脑，请移步独立内核仓库：**[`Shoren-Syi/hippo-proxy`](https://github.com/Shoren-Syi/hippo-proxy)**（`pip install hippo-proxy`）。
+> 本仓库是它面向 **DeepSeek Harness (DSH)** 的官方原生插件版本，自带侧栏三维星图、宿主级守护与 Windows x64 运行时，装上就能聊天。
 
 ---
 
-## 🌌 三维记忆看板
+## 🌌 推开侧栏，看见一座会呼吸的记忆星海
 
 <div align="center">
   <img src="docs/memory-board.gif" alt="叙界记忆看板：三层记忆场与节点关联动态演示" width="100%" />
-  <p><sub>DSH 侧栏实机动态演示 · 三层记忆场（持久记忆 / 重点标注 / 遗忘权重池）与外圈存疑星环，节点与连线随真实对话自动生长</sub></p>
+  <p><sub>DSH 侧栏实机画面 · 每一颗微光星点都是一段真实发生过的回忆，随着你们的对话慢慢生长、连线、呼吸</sub></p>
 </div>
 
 <details>
-<summary>📸 查看高清实机截图（全图视角 · 节点详情面板 · 事件检索列表）</summary>
+<summary>📸 展开高清星图定格（全景星海 · 点开一段回忆 · 翻阅记忆列表）</summary>
 
 <br />
 
-| 全图视角 · 三层记忆星环 | 节点详情 · 原文溯源与关联 |
+| 全景星海 · 三层记忆与外圈星环 | 点开星点 · 看回当时的原话与关联 |
 | :---: | :---: |
 | ![全图视角](docs/memory-dashboard.png) | ![节点详情面板](docs/board-detail.png) |
 
-| 事件列表 · 权重层级与关键词检索 |
+| 翻阅时间线 · 按权重与关键词找回瞬间 |
 | :---: |
 | ![事件检索列表](docs/board-list.png) |
 
@@ -57,14 +59,94 @@
 <br />
 
 <div align="center">
-  <img src="docs/assets/metrics-strip-zh.svg" alt="核心实测指标：200轮 100.0% 召回、省 83.1% Token、峰值 59 MB 内存、0 次 24h 挂机调用" width="100%" />
+  <img src="docs/assets/metrics-strip-zh.svg" alt="叙界记忆实测表现：200轮100%记住、省83.1% Token、峰值59MB内存、24h挂机0次偷跑调用" width="100%" />
 </div>
+
+---
+
+## ✨ 当记忆变成自然涌现，聊天会有什么不同？
+
+我们不想为了“让 AI 记住”去部署笨重的向量数据库，也不想每次聊天把几千字陈年旧账硬塞进提示词里。叙界记忆用**单文件 SQLite + 海马体遗忘动力学**，悄悄打磨出了六件温柔又扎实的小事：
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**🫧 悄悄记住，锚定你当时的原话**
+聊天时完全不用刻意喊“请记住这个”。小海马会安静收好每一轮原文，并在配置 API Key 后提炼事件、偏好、人物与摘要；每条记忆都牵着你当时的**原话**，不怕越记越走样，没抽到事件时也能零成本捞回原话兜底。
+
+</td>
+<td width="50%" valign="top">
+
+**🌙 温柔地遗忘，但从不真正丢失**
+就像人脑一样，普通日常会按艾宾浩斯曲线从 `hot → warm → cold` 轻轻淡出，不拿陈年琐事打扰当下的聊天；可一旦你主动提起 *「以前 / 之前 / 当时」*，它就能穿透冷层，把那段久远的记忆重新捧回你面前。
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**💫 跨过新会话，依然认识你**
+新开一个话题窗口，不必再一次次自我介绍。关于你的长期事实与性格偏好默认**跨会话继承**，而每个独立会话里的具体事件、计划与小存疑仍彼此隔离——既记得你是谁，又不串戏。
+
+</td>
+<td width="50%" valign="top">
+
+**🪶 恰逢其时地出现，也替你省心省钱**
+采用 `A:人设 → B:人物卡 → C:珍藏/事实 → D:涌现回忆 → E:动态区 → 锚点` 的稳定顺序装配上下文，让上游 **KV 前缀缓存稳定命中约 72%**；并且通过同步缓存注入，**绝不拖慢首字回复**。
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**🪐 记忆不是黑盒，是一座可以回看的星图**
+不再是看不懂的一堆浮点向量。随时推开 DSH 侧栏「记忆」，转动三维星海、点开任意一颗星回味当时的对话、把珍贵的约定钉进「重点标注」，或者一键维护与备份。
+
+</td>
+<td width="50%" valign="top">
+
+**🏡 安静守候，零深夜偷跑调用**
+本地内核每 60 秒做一次纯本地六步心跳（计划 / 存疑 / 情绪 / 层级 / 巩固 / 好奇心），每天悄悄存一份 `VACUUM INTO` 热备份。**挂机 24 小时 0 次模型调用**，任何故障都会温柔降级，绝不打断你的正常对话。
+
+</td>
+</tr>
+</table>
+
+### 为什么不用传统向量库？
+
+| 体验对比 | 全量历史硬塞 | 传统向量库 + Embedding | **叙界记忆（SQLite WAL + 海马体内核）** |
+| :--- | :--- | :--- | :--- |
+| **陪伴成本** | 聊久了 Token 暴涨 | Docker + 向量库 + 嵌入模型（GB 级） | **单文件小库 · 仅占 `59 MB` 内存 · 零显存** |
+| **前缀缓存** | 超窗前可命中 | **频繁失效**（碎片重排击穿缓存） | **~72% 稳定命中**（固定前缀结构省钱又快） |
+| **日期与人名** | 窗口内精确 | 语义相近容易张冠李戴 | **确定性检索** + 事实时间台账（`0.000` 矛盾） |
+| **时间感** | 超出长度一刀切失忆 | 扁平 Top-K，旧噪音越堆越多 | **艾宾浩斯遗忘曲线** + 怀旧穿透自然浮现 |
+| **可见可控** | 只能疯狂往上翻记录 | 看不见、改不了的黑盒向量 | **侧栏三维互动星图** + 原话溯源 + 每日热备 |
+
+---
+
+## 🪐 一段记忆如何自然涌现
+
+<div align="center">
+  <img src="docs/assets/architecture-zh.svg" alt="一段记忆如何自然涌现：从倾听对话到三维星海的完整链路" width="100%" />
+</div>
+
+<br />
+
+在侧栏的三维记忆星海里，每一段回忆都有属于自己的温柔去处：
+
+| 星海区域 | 微光色彩 | 它在替你守护什么 |
+| :--- | :---: | :--- |
+| **持久记忆 · 星辰恒亮** | 🔵 冰蓝上环 | 关于你的长期事实、偏好与重要的人，跨过一次次新对话依然恒久发亮。 |
+| **重点标注 · 珍藏星匣** | 🟡 暖金中环 | 你亲手钉住或格外重要的约定与瞬间，任凭时光流逝也永不衰减。 |
+| **遗忘权重池 · 潮汐记忆** | 🟢 极光下环 | 随艾宾浩斯曲线轻轻起伏的事件记忆（`hot → warm → cold`），该安静时沉淀，想念时浮现。 |
+| **存疑星环 · 好奇微光** | ✦ 粉紫外环 | 还没完全拿准的小细节，悄悄挂在外圈星环里，等下次聊起时向你确认。 |
 
 ---
 
 ## 实测效果
 
-以下指标由内置基准脚本（`eval_all.py` / `loadtest.py` / `cost_report.py`）实机复现产出，**零向量数据库、单文件 SQLite WAL、零 GPU 依赖**：
+感性的愿景，也配得上扎实可靠的工程底气。以下全部数据由内置基准脚本（`eval_all.py` / `loadtest.py` / `cost_report.py`）在单文件 SQLite WAL、**零向量库、零 GPU** 下实机测得：
 
 ### 200 轮长对话召回与 Token 成本（`eval_all.py`，50 针测试集）
 
@@ -74,31 +156,31 @@
 | `full`（全量历史重读，8k 上限） | `100.0%` | `0.000` | `4,412` | `100.0%` (`8.04x`) | `2 ms` | `0` |
 | **叙界记忆（`hippo-proxy` 内核）** | **`100.0%`** | **`0.000`** | **`745`** | **`16.9%`（省 83.1%）** | **`3 ms`** | **`0`** |
 
-### 并发压测与月度 API 费用估算
+### 并发稳定度与每月花销参考
 
 <table>
 <tr>
 <td width="52%" valign="top">
 
-**🔥 8,001 条事件并发压测（`loadtest.py`）**
-- 单文件 SQLite WAL 仅 **`4.87 MB`**
-- 20 并发 × 100 流式请求：**`0.0%` 错误率** · **`0` 次 `database is locked`**
+**🛡️ 8,001 条记忆并发压测（`loadtest.py`）**
+- 整个 SQLite WAL 记忆库仅 **`4.87 MB`**
+- 20 并发 × 100 流式请求：**`0.0%` 错误率** · **`0` 次锁库报错**
 - 代理端到端 p50 **`186 ms`** / p95 **`240 ms`**
-- 进程峰值常驻内存仅 **`59 MB` RSS**
-- 10 万条浸泡压测 19.3 分钟：`0` 错误，`86.3 rps`，句柄稳定
+- 峰值常驻内存仅 **`59 MB` RSS**
+- 10 万条记忆 19.3 分钟浸泡压测：`0` 错误，`86.3 rps`
 
 </td>
 <td width="48%" valign="top">
 
-**💰 月度 API 费用参考（`cost_report.py`）**
+**☕ 每月 API 花销估算（`cost_report.py`）**
 
-按每轮 `745` 输入 + `250` 输出 token、`72%` 前缀缓存命中（含后台抽取摊销）：
+按每轮 `745` 输入 + `250` 输出 token、`72%` 前缀缓存命中（已含后台抽取摊销）：
 
-| 使用强度 | 日均轮次 | 预估月费 |
+| 聊天频率 | 日均轮次 | 大约每月花销 |
 | :--- | :---: | :---: |
-| 轻度使用 | `20 轮/天` | **`¥2.13 / 月`** |
-| 中度使用 | `100 轮/天` | **`¥10.64 / 月`** |
-| 重度使用 | `500 轮/天` | **`¥53.19 / 月`** |
+| 偶尔闲聊 | `20 轮/天` | **`¥2.13 / 月`**（不到半杯豆浆） |
+| 每日相伴 | `100 轮/天` | **`¥10.64 / 月`** |
+| 深度长聊 | `500 轮/天` | **`¥53.19 / 月`** |
 
 </td>
 </tr>
@@ -106,175 +188,92 @@
 
 ---
 
-## ✨ 为什么选择叙界记忆？
+## 🚀 60 秒，把小海马接回家
 
-大多数长期记忆方案需要额外启动向量数据库与 Embedding 模型，不仅占用数 GB 内存，还会因为每次重排上下文碎片导致上游 **KV Prefix Cache 失效**。叙界记忆采用**确定性 SQLite WAL + FTS5 BM25 融合内核**，在成本、速度与可观测性上全面面向个人长对话场景优化：
+### 第一步：安装插件
 
-| 对比维度 | 全量历史重读 | 向量库 + Embedding | **叙界记忆（SQLite WAL + FTS5）** |
-| :--- | :--- | :--- | :--- |
-| **运行开销** | 无状态（Token 成本爆炸） | Docker + 向量库 + 嵌入模型（GB 级） | **单文件 SQLite · `59 MB` 峰值内存 · 0 显存** |
-| **KV 前缀缓存** | 截断前可命中 | **高频破坏**（碎片重排击穿缓存） | **~72% 稳定命中**（`A→B→C→D→E` 固定装配） |
-| **日期、人名与否定** | 窗口内精确 | 余弦相似度易误召回 | **确定性检索** + 事实时间台账（`0.000` 矛盾） |
-| **遗忘与回溯** | 到达上限硬截断 | 扁平 Top-K（陈旧噪音堆积） | **艾宾浩斯遗忘曲线** + 显式回忆穿透冷层 |
-| **可见性与可控性** | 只能翻原始聊天记录 | 黑盒浮点向量 | **侧栏三维交互看板** + 原话锚定溯源 + 每日热备 |
-
-### 核心能力一览
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-**📝 自动记录与原话锚定**
-实时捕获 DSH 会话原文，配置 API Key 后后台静默提取结构化事件、事实、人物特征与会话摘要；记忆条目始终锚定原话（`raw`），并在无事件命中时提供零调用「原话兜底」。
-
-</td>
-<td width="50%" valign="top">
-
-**⚡ 前缀缓存友好装配**
-将上下文严格按 `A:人设 → B:实体卡 → C:钉住/事实 → D:召回记忆 → E:动态区 → Anchor` 装配，同步缓存注入，宿主拼装提示词不等待网络，绝不拖慢首字延迟。
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-**⏳ 遗忘 ≠ 丢失 & 跨会话边界**
-事件按艾宾浩斯曲线随权重自然衰减（`hot / warm / cold`），日常过滤噪音，显式回忆（"以前 / 之前 / 当时"）可穿透冷层找回；用户长期事实跨会话继承，事件与存疑按会话隔离。
-
-</td>
-<td width="50%" valign="top">
-
-**🌌 侧栏三维交互星图**
-直接在 DSH 侧栏打开「记忆」面板，旋转缩放三维星环、点击节点查看原文与同会话关联、按事件/事实/人物/存疑/状态切换视图，支持一键维护与备份恢复。
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-**💓 零成本心跳与自动热备份**
-本地内核每 60 秒执行六步纯本地心跳维护（计划 / 存疑 / 情绪 / 层级 / 巩固 / 好奇心）与每日 `VACUUM INTO` 热备份（保留最近 7 份），**结构上 0 次挂机 LLM 调用**。
-
-</td>
-<td width="50%" valign="top">
-
-**🛡️ 宿主级守护与可选 QQ 桥接**
-通过 `--parent-pid` 与宿主同生共死，任何内核故障自动降级为「本轮不注入」，绝不阻塞正常对话。内置可选 OneBot QQ 桥接（默认关闭，含并发预算闸门）。
-
-</td>
-</tr>
-</table>
-
----
-
-## 🏗️ 系统架构与四层记忆场
-
-<div align="center">
-  <img src="docs/assets/architecture-zh.svg" alt="叙界记忆 DSH 插件系统架构与前缀缓存友好装配流程" width="100%" />
-</div>
-
-<br />
-
-记忆看板将每一条记忆自然安放在同一片空间里，连线与规模完全由你的真实对话数据驱动：
-
-| 图层 | 视觉标识 | 承载内容与管理机制 |
-| :--- | :---: | :--- |
-| **持久记忆（Persistent）** | 🔵 冰蓝上环 | 值得长期保留的用户事实与人物特征，支持跨会话继承与时间台账覆写。 |
-| **重点标注（Pinned）** | 🟡 鎏金中环 | 被特别标记或手动钉住的核心信息，权重永不衰减，优先装配。 |
-| **遗忘权重池（Forgetting）** | 🟢 青绿下环 | 按艾宾浩斯遗忘曲线随权重动态演化的事件记忆（`hot → warm → cold`）。 |
-| **存疑星环（Doubts）** | ✦ 紫光外环 | 尚未确认或存在歧义的候选信息，挂于外围星环等待后续对话印证。 |
-
----
-
-## ⚡ 60 秒快速安装
-
-### 1. 安装插件
-
-确保已安装 **DeepSeek Harness (DSH)**，在终端中安装到目标 profile：
+确认已安装 **DeepSeek Harness (DSH)**，在终端执行一行命令即可：
 
 ```bash
 dsh plugin --profile <你的profile> add dsh-plugin-xujie-memory@1.1.19
 ```
 
-或者直接在 DSH 的 **「添加插件」** 界面输入 `dsh-plugin-xujie-memory` 安装。
+也可以直接在 DSH 的 **「添加插件」** 页面搜索 `dsh-plugin-xujie-memory` 一键安装。
 
-### 2. 重启并打开看板
+### 第二步：重启并推开记忆星海
 
-安装完成后**重启 DSH**，在左侧栏点击 **「记忆」** 即可打开三维记忆看板，并在「状态」页查看本地内核版本、待抽队列与备份记录。
+安装完成后**重启 DSH**，在左侧栏点开 **「记忆」**，就能看到属于你的三维记忆看板，并在「状态」页确认小海马内核已经就位。
 
-### 3. 配置模型抽取 API Key
+### 第三步：配好抽取用的 API Key
 
 > [!IMPORTANT]
-> **仅登录 DeepSeek 账户不等于配置了抽取 API Key。**
-> 请在以下任一位置配置有效 Key：
-> 1. **DSH 凭据服务**（推荐）
+> **仅登录 DeepSeek 账户 ≠ 配置了抽取 API Key 哦！**
+> 请在以下任一处填入有效 Key，小海马就能开始为你提炼结构化记忆：
+> 1. **DSH 凭据服务**（最推荐）
 > 2. 环境变量 `DEEPSEEK_API_KEY`
-> 3. 叙界记忆插件设置页
+> 3. 插件设置页
 >
-> 没有可用 Key 时，插件仍会安全记录对话原文，但不会触发后台模型抽取。
+> 还没配 Key 也没关系：插件依然会默默帮你记下对话原文，等你配好 Key 后再开启提炼。
 
 ### 运行环境
 
-- **Windows x64**：安装包内已自带完整 Python 运行时，安装即用，插件会自动拉起本地内核。
-- **macOS / Linux**：需本机具备 Python `>= 3.11` 及内核依赖（详见 [`RELEASE.md`](RELEASE.md)）。
+- **Windows x64**：安装包内已经打包好完整 Python 运行时，真正做到装完即用，自动拉起本地内核。
+- **macOS / Linux**：需本机已安装 Python `>= 3.11` 与内核依赖，详见 [`RELEASE.md`](RELEASE.md)。
 
 ---
 
-## 🔄 升级与数据备份
+## 🏡 你的记忆，只住在你这里
 
 > [!WARNING]
-> **从 `0.7.x` 升级请注意：** 新内核彻底升级了记忆架构与数据库位置，**不会自动导入 `0.7.x` 旧数据**。升级前请务必手动备份旧数据库与 DSH profile。
+> **从 `0.7.x` 升级的小提醒：** 新内核升级了全新的记忆架构与数据库路径，**不会自动导入 `0.7.x` 旧数据**。升级前请记得先备份旧数据库与 DSH profile。
 
-| 数据文件 / 目录 | 默认路径 | 说明 |
+| 文件 / 目录 | 本地路径 | 它是做什么的 |
 | :--- | :--- | :--- |
-| 主记忆库 | `~/.hippo/mem.db` | 单文件 SQLite WAL，包含全部原文、事件、事实与人物 |
-| 本地内核日志 | `~/.hippo/kernel.log` | 内核启动、抽取与心跳运行日志，排查问题首选 |
-| 自动热备份 | `~/.hippo/backups/` | 每日自动 `VACUUM INTO` 快照（默认保留最近 7 份） |
+| 记忆星海主库 | `~/.hippo/mem.db` | 单文件 SQLite WAL，珍藏全部原文、事件、事实与人物 |
+| 小海马运行日志 | `~/.hippo/kernel.log` | 启动、抽取与心跳记录，遇到小状况先看它 |
+| 每日安心快照 | `~/.hippo/backups/` | 每天自动 `VACUUM INTO` 热备份（默认留存最近 7 份） |
 
-**Windows 升级步骤**：先在看板「状态」页停止内核（或结束占用插件内 `python.exe` 的进程，防止文件锁导致 `EPERM`），再安装新版并重启 DSH。数据库会自动执行带跨进程文件锁的安全迁移。更多回退与验收细则见 [`RELEASE.md`](RELEASE.md)。
+**Windows 更新小贴士**：升级前请先在看板「状态」页点击停止内核（或结束占用插件内 `python.exe` 的进程，避免 Windows 文件锁引发 `EPERM`），再装新版并重启 DSH；数据库会带跨进程文件锁自动平滑迁移。更多回退细则见 [`RELEASE.md`](RELEASE.md)。
 
----
+### 使用前的小约定
 
-## ⚠️ 使用前了解
-
-- **隔离边界**：用户长期事实与人物特征默认跨会话继承（`retrieve.cross_session`）；事件、计划与存疑按会话隔离。
-- **抽取特性**：抽取结果受模型判断与对话类型影响；高度过程性或纯指令式对话提取条目相对更少（代码对话已启用专门的「工程记忆」提示词增强）。
-- **隐私与计费**：数据库 100% 存储在本地。启用模型抽取时，对话窗口会发送至你配置的模型服务商，召回记忆也会随对话请求发送，相关费用按服务商定价计费。
-- **可选 QQ 桥接**：默认关闭；依赖第三方 OneBot 协议端，尚未完成真实 QQ 联调，启用前请自行评估账号风控风险。
+- **隐私边界**：你的数据库 100% 存在自己电脑里。开启模型抽取时，对话片段会发往你配置的模型服务商，召回记忆也会随对话请求发送，费用按服务商标准计算。
+- **抽取直觉**：小海马会根据语境判断“值不值得记”——生活交流与故事细节往往收获满满，纯过程性指令可能提取较少（代码对话已专门内置「工程记忆」提示词增强）。
+- **可选 QQ 桥接**：默认安静关闭；依赖第三方 OneBot 协议端且尚未完成真实 QQ 联调，如需尝鲜请自行评估账号风控风险。
 
 ---
 
-## ❓ 常见问题
+## 💬 常见问题
 
 <details>
-<summary><b>安装后侧栏没有看到「记忆」入口？</b></summary>
+<summary><b>装完重启后，侧栏没看到「记忆」入口？</b></summary>
 
-1. 确认安装完成后已**完全重启 DSH**。
-2. 核对插件是否安装到了你当前正在使用的 `--profile`。
-3. 检查 `~/.hippo/kernel.log` 查看本地内核是否正常启动。
+1. 确认已经**完全重启 DSH**。
+2. 检查安装时的 `--profile` 是否正是当前打开的 profile。
+3. 打开 `~/.hippo/kernel.log` 看看小海马有没有留下启动提示。
 
 </details>
 
 <details>
-<summary><b>聊了很久却没有抽取出记忆条目？</b></summary>
+<summary><b>聊了好一会儿，星海里还是空空的？</b></summary>
 
-1. 打开看板「状态」页，检查最近一次抽取状态与待抽队列。
-2. 确认已在 DSH 凭据服务、`DEEPSEEK_API_KEY` 或插件设置中配置有效 API Key。
-3. 部分寒暄或过程性对话可能被模型判定为无需长期记录，属于正常现象。
-
-</details>
-
-<details>
-<summary><b>直接用浏览器访问 <code>/api/hippo.board</code> 返回 401？</b></summary>
-
-这是安全设计：`/api/hippo.board` 强制校验 DSH 会话鉴权，请直接通过 DSH 侧栏「记忆」打开看板。如果你需要独立浏览器访问 `/board`，欢迎使用独立代理版 [`Shoren-Syi/hippo-proxy`](https://github.com/Shoren-Syi/hippo-proxy)。
+1. 打开看板「状态」页，看看「待抽队列」和「最近一次抽取结果」。
+2. 确认已经在 DSH 凭据服务、`DEEPSEEK_API_KEY` 或插件设置里填好了有效 Key。
+3. 简短寒暄有时会被判定为无需入库，聊一些偏好、经历、计划或小约定就会很快长出星点啦 ✨
 
 </details>
 
 <details>
-<summary><b>卸载插件会删除我的历史记忆吗？</b></summary>
+<summary><b>直接用浏览器访问 <code>/api/hippo.board</code> 提示 401？</b></summary>
 
-**不会。** 卸载插件后，`~/.hippo/` 下的数据库、热备份与日志均会完整保留。如需彻底清除用户数据，请手动删除 `~/.hippo/` 目录。
+这是为了守护你的隐私：`/api/hippo.board` 强制校验 DSH 会话鉴权，所以请从 DSH 侧栏「记忆」打开看板。如果想要浏览器直连独立版 `/board`，欢迎看看独立内核 [`Shoren-Syi/hippo-proxy`](https://github.com/Shoren-Syi/hippo-proxy)。
+
+</details>
+
+<details>
+<summary><b>卸载插件会把我的回忆一起删掉吗？</b></summary>
+
+**不会的。** 卸载插件后，`~/.hippo/` 里的主库、每日备份和日志都会完好留着；只有你亲自删除 `~/.hippo/` 时才会彻底清空。
 
 </details>
 
@@ -282,12 +281,10 @@ dsh plugin --profile <你的profile> add dsh-plugin-xujie-memory@1.1.19
 
 <div align="center">
 
-**相关生态与文档**
-
-[`hippo-proxy` 独立内核](https://github.com/Shoren-Syi/hippo-proxy) · [上线与排查说明](RELEASE.md) · [更新日志](CHANGELOG.md) · [贡献指南](CONTRIBUTING.md) · [安全政策](SECURITY.md) · [问题反馈](https://github.com/Shoren-Syi/dsh-plugin-xujie-memory/issues) · [MIT License](LICENSE)
+[`hippo-proxy` 独立内核](https://github.com/Shoren-Syi/hippo-proxy) · [上线与排查说明](RELEASE.md) · [更新日志](CHANGELOG.md) · [贡献指南](CONTRIBUTING.md) · [安全与隐私](SECURITY.md) · [问题反馈](https://github.com/Shoren-Syi/dsh-plugin-xujie-memory/issues) · [MIT License](LICENSE)
 
 <br />
 
-<sub>如果叙界记忆帮你的 AI 记住了重要瞬间，欢迎点一颗 ⭐ Star 支持！</sub>
+<sub>✨ 愿每一段认真聊过的对话，都不必被遗忘在滚动条的尽头。如果小海马温暖了你的 AI，欢迎点一颗 ⭐ Star！</sub>
 
 </div>
