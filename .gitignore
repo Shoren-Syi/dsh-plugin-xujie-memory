@@ -9,6 +9,24 @@ venv/
 .pytest_cache/
 .ruff_cache/
 
+# 二进制运行时与打包产物（统一走 GitHub Release）
+runtime/
+release/
+*.exe
+*.dll
+*.pyd
+*.zip
+*.7z
+
+# 内部交接记录与临时快照（禁止进公开库根目录）
+HANDOFF.md
+FILE-LIST.txt
+ENV-SNAPSHOT.txt
+ROLLBACK.md
+START-HERE.md
+*施工记录*
+*交接说明*
+
 # 本地运行产物
 *.db
 *.db-wal

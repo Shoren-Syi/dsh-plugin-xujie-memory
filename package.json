@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugin-xujie-memory",
   "version": "1.1.19",
-  "description": "叙界记忆 1.0：基于海马体内核的 DeepSeek Harness 本地记忆插件。",
+  "description": "叙界记忆：基于 hippo-proxy 内核的 DeepSeek Harness 本地记忆插件。",
   "repository": { "type": "git", "url": "git+https://github.com/Shoren-Syi/dsh-plugin-xujie-memory.git" },
   "homepage": "https://github.com/Shoren-Syi/dsh-plugin-xujie-memory#readme",
   "bugs": { "url": "https://github.com/Shoren-Syi/dsh-plugin-xujie-memory/issues" },
@@ -14,9 +14,7 @@
   },
   "files": [
     "lib/**/*.js",
-    "hippo/**/*.py",
-    "hippo/data/**",
-    "runtime/**",
+    "scripts/install-runtime.ps1",
     "cordis.patch.yml",
     "LICENSE",
     "README.md",
@@ -43,6 +41,7 @@
     "dsh",
     "deepseek-harness",
     "memory",
-    "hippocampus"
+    "hippocampus",
+    "hippo-proxy"
   ]
 }

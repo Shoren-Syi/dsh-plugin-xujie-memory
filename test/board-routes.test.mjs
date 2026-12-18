@@ -12,7 +12,7 @@ test('board routes return real data, fail closed, and dispose', async () => {
   } } }
   let available = true
   const dispose = registerBoardRoutes(connection, {
-    boardPath: new URL('../hippo/data/board.html', import.meta.url),
+    fetchBoard: async () => '<html><title>记忆看板</title></html>',
     load: async () => { if (!available) throw new Error('internal secret'); return { ok: true, counts: { events: 7 } } },
   })
   const page = await routes.get('/api/hippo.board').fetch()

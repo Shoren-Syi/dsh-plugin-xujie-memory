@@ -15,11 +15,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Python dependencies
-        run: pip install -e ".[server,dev]"
+      - name: Install hippo-proxy kernel dependency
+        run: pip install -e .
 
-      - name: Python tests
-        run: python -m pytest -q --tb=short -m "not slow"
+      - name: Verify hippo-proxy kernel import
+        run: python -c "import hippo.dsh_kernel; print('hippo.dsh_kernel ok')"
 
       - uses: actions/setup-node@v4
         with:
