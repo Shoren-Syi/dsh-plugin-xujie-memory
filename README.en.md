@@ -1,46 +1,113 @@
 <div align="center">
 
-<img src="docs/assets/hero-banner-en.svg" alt="Xujie Memory — DeepSeek Harness Memory Plugin powered by hippo-proxy" width="100%" />
+<img src="docs/assets/hero-banner-en.svg" alt="Xujie Memory — Let memory emerge naturally, beyond the context window" width="100%" />
 
 <br />
 
 # Xujie Memory (`dsh-plugin-xujie-memory`)
 
+**Let memory emerge naturally — so your AI reaches beyond the context window ✨**
+
 [![CI](https://img.shields.io/github/actions/workflow/status/Shoren-Syi/dsh-plugin-xujie-memory/test.yml?branch=master&style=flat-square&label=CI&color=86efdb)](https://github.com/Shoren-Syi/dsh-plugin-xujie-memory/actions/workflows/test.yml)
 [![Core Kernel](https://img.shields.io/badge/kernel-hippo--proxy-fde68a?style=flat-square)](https://github.com/Shoren-Syi/hippo-proxy)
+[![Platform](https://img.shields.io/badge/Windows-x64%20%7C%20macOS%20%7C%20Linux-f9a8d4?style=flat-square)](#-bring-the-little-hippo-home-in-60s)
 [![License: MIT](https://img.shields.io/badge/License-MIT-c4b5fd?style=flat-square)](LICENSE)
 
-[简体中文](README.md) · **English** · [Detailed Guide](docs/guide-en.md) · [Core Kernel (`hippo-proxy`)](https://github.com/Shoren-Syi/hippo-proxy)
+[简体中文](README.md) · **English** · [Detailed Guide](docs/guide-en.md) · [Core Kernel `hippo-proxy`](https://github.com/Shoren-Syi/hippo-proxy)
 
+</div>
+
+<br />
+
+> *Context windows always end — but late-night talks, passing favorites, and quiet promises shouldn't vanish when they scroll out of view.*
+> Official **DeepSeek Harness (DSH)** plugin powered by the standalone [**`Shoren-Syi/hippo-proxy`**](https://github.com/Shoren-Syi/hippo-proxy) kernel.
+
+---
+
+## 🌌 Open the Sidebar, Step Into a Living Starfield
+
+<div align="center">
+  <img src="docs/memory-board.gif" alt="Xujie Memory 3D Starfield live animation" width="100%" />
+  <p><sub>Live inside the DSH sidebar — every glowing star is a real moment from your chats, quietly connecting over time</sub></p>
+</div>
+
+<details>
+<summary>📸 Peek at high-resolution starfield views (Full Constellation · Memory Detail · Timeline Explorer)</summary>
+
+<br />
+
+| Full 3D Starfield | Inspect a Star · Original Words & Links |
+| :---: | :---: |
+| ![Full 3D Starfield](docs/memory-dashboard.png) | ![Memory Detail](docs/board-detail.png) |
+
+| Browse Timeline · Search by Weight & Keywords |
+| :---: |
+| ![Event Explorer](docs/board-list.png) |
+
+</details>
+
+<br />
+
+<div align="center">
+  <img src="docs/assets/metrics-strip-en.svg" alt="Xujie Memory benchmarks: 100% recall, -83.1% tokens, 59 MB RAM, 0 idle calls" width="100%" />
 </div>
 
 ---
 
-**Xujie Memory** is the official **DeepSeek Harness (DSH)** plugin wrapper around [**`Shoren-Syi/hippo-proxy`**](https://github.com/Shoren-Syi/hippo-proxy). It handles DSH lifecycle hooks, synchronous prompt injection, sidebar 3D memory board routing, and optional QQ bridging — while relying directly on `hippo-proxy` instead of duplicating the Python kernel or committing binary runtimes into Git.
+## ✨ Why It Feels Different
 
-## Key Features
+<table>
+<tr>
+<td width="50%" valign="top">
 
-- **Zero-Vector-DB SQLite WAL + FTS5**: Deterministic retrieval with verbatim anchoring and Ebbinghaus forgetting curves.
-- **Prefix-Cache Friendly Injection**: Synchronous `A→B→C→D→E` context assembly keeps KV prefix caches warm without blocking first tokens.
-- **Sidebar 3D Memory Starfield**: Interactive `/api/hippo.board` view with daily `VACUUM INTO` backups and zero idle LLM calls.
+**🫧 Verbatim Anchoring · Zero Vector DB**
+Built on `hippo-proxy` (SQLite WAL + FTS5 BM25): **100% recall** and **-83.1% token cost** across 200-turn benchmarks without Docker or GPUs.
 
-## Quickstart
+</td>
+<td width="50%" valign="top">
 
-1. Install the upstream `hippo-proxy` kernel dependency:
+**🌙 Gentle Ebbinghaus Decay**
+Trivia fades softly (`hot → warm → cold`), while nostalgic cues (*"before"*, *"back then"*) reach into cold storage to wake memories up.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**⚡ Prefix-Cache Friendly & Zero Chat Lag**
+Packs context in steady `A→B→C→D→E→Anchor` order (~72% KV cache hit) with synchronous host caching so first-token latency stays untouched.
+
+</td>
+<td width="50%" valign="top">
+
+**🏡 100% Local Heartbeat**
+60s local maintenance + daily `VACUUM INTO` hot backups with **0 idle LLM calls** and fail-open supervision.
+
+</td>
+</tr>
+</table>
+
+<div align="center">
+  <img src="docs/assets/architecture-en.svg" alt="How a Memory Emerges Naturally in Xujie Memory" width="100%" />
+</div>
+
+---
+
+## 🚀 Bring the Little Hippo Home in 60s
+
+1. **Install the plugin & upstream `hippo-proxy` kernel** (no duplicated kernel or binary runtime inside Git):
 
 ```bash
 pip install -e .
+# Windows helper (optional portable runtime from Releases or kernel upgrade):
+pwsh -File scripts/install-runtime.ps1
 ```
 
-On Windows, you can also run `scripts/install-runtime.ps1` (or download a prebuilt runtime archive from [GitHub Releases](https://github.com/Shoren-Syi/dsh-plugin-xujie-memory/releases)).
+2. **Restart DSH & configure key**: Open **Memory** in the sidebar and set `DEEPSEEK_API_KEY` in DSH Credentials or plugin settings.
 
-2. Enable the plugin in DSH and configure `DEEPSEEK_API_KEY` for background extraction (raw turn persistence works offline without a key).
+---
 
-## Documentation
+## 📖 Documentation
 
 - **[Detailed Guide (EN)](docs/guide-en.md)** · **[详细指南 (ZH)](docs/guide-zh.md)** · **[Full Manual (ZH)](docs/manual-zh.md)**
-- **Non-DSH clients (OpenAI Proxy / Claude Code / Cursor MCP)**: Use [**`Shoren-Syi/hippo-proxy`**](https://github.com/Shoren-Syi/hippo-proxy) directly.
-
-## License
-
-Released under the [MIT License](LICENSE).
+- **[Standalone Kernel `hippo-proxy`](https://github.com/Shoren-Syi/hippo-proxy)** · **[Release Notes](RELEASE.md)** · **[Changelog](CHANGELOG.md)** · **[MIT License](LICENSE)**
