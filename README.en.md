@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/hero-banner-en.svg" alt="Xujie Memory — Let memory emerge naturally, beyond the context window" width="100%" />
+<img src="https://raw.githubusercontent.com/Shoren-Syi/dsh-plugin-xujie-memory/master/docs/assets/hero-banner-en.svg" alt="Xujie Memory — Let memory emerge naturally, beyond the context window" width="100%" />
 
 <br />
 
@@ -8,26 +8,28 @@
 
 **Let memory emerge naturally — so your AI reaches beyond the context window ✨**
 
+[![npm](https://img.shields.io/npm/v/dsh-plugin-xujie-memory?style=flat-square&color=75dfd0&label=npm)](https://www.npmjs.com/package/dsh-plugin-xujie-memory)
+[![GitHub Stars](https://img.shields.io/github/stars/Shoren-Syi/dsh-plugin-xujie-memory?style=flat-square&color=fde68a&label=Star)](https://github.com/Shoren-Syi/dsh-plugin-xujie-memory)
 [![CI](https://img.shields.io/github/actions/workflow/status/Shoren-Syi/dsh-plugin-xujie-memory/test.yml?branch=master&style=flat-square&label=CI&color=86efdb)](https://github.com/Shoren-Syi/dsh-plugin-xujie-memory/actions/workflows/test.yml)
 [![Core Kernel](https://img.shields.io/badge/kernel-hippo--proxy-fde68a?style=flat-square)](https://github.com/Shoren-Syi/hippo-proxy)
-[![Platform](https://img.shields.io/badge/Windows-x64%20%7C%20macOS%20%7C%20Linux-f9a8d4?style=flat-square)](#-bring-the-little-hippo-home-in-60s)
-[![License: MIT](https://img.shields.io/badge/License-MIT-c4b5fd?style=flat-square)](LICENSE)
+[![Platform](https://img.shields.io/badge/Windows-x64%20%7C%20macOS%20%7C%20Linux-f9a8d4?style=flat-square)](https://github.com/Shoren-Syi/dsh-plugin-xujie-memory/blob/master/README.en.md#-bring-the-little-hippo-home-in-60s)
+[![License: MIT](https://img.shields.io/badge/License-MIT-c4b5fd?style=flat-square)](https://github.com/Shoren-Syi/dsh-plugin-xujie-memory/blob/master/LICENSE)
 
-[简体中文](README.md) · **English** · [Detailed Guide](docs/guide-en.md) · [Core Kernel `hippo-proxy`](https://github.com/Shoren-Syi/hippo-proxy)
+[简体中文](https://github.com/Shoren-Syi/dsh-plugin-xujie-memory/blob/master/README.md) · **English** · [Detailed Guide](https://github.com/Shoren-Syi/dsh-plugin-xujie-memory/blob/master/docs/guide-en.md) · [Core Kernel `hippo-proxy`](https://github.com/Shoren-Syi/hippo-proxy)
 
 </div>
 
 <br />
 
 > *Context windows always end — but late-night talks, passing favorites, and quiet promises shouldn't vanish when they scroll out of view.*
-> Official **DeepSeek Harness (DSH)** plugin powered by the standalone [**`Shoren-Syi/hippo-proxy`**](https://github.com/Shoren-Syi/hippo-proxy) kernel.
+> Official **DeepSeek Harness (DSH)** plugin powered by the standalone [**`Shoren-Syi/hippo-proxy`**](https://github.com/Shoren-Syi/hippo-proxy) kernel — now featuring a native DSH **Hippocampus Memory** Settings console and interactive Memory Workbench.
 
 ---
 
 ## 🌌 Open the Sidebar, Step Into a Living Starfield
 
 <div align="center">
-  <img src="docs/memory-board.gif" alt="Xujie Memory 3D Starfield live animation" width="100%" />
+  <img src="https://raw.githubusercontent.com/Shoren-Syi/dsh-plugin-xujie-memory/master/docs/memory-board.gif" alt="Xujie Memory 3D Starfield live animation" width="100%" />
   <p><sub>Live inside the DSH sidebar — every glowing star is a real moment from your chats, quietly connecting over time</sub></p>
 </div>
 
@@ -38,18 +40,18 @@
 
 | Full 3D Starfield | Inspect a Star · Original Words & Links |
 | :---: | :---: |
-| ![Full 3D Starfield](docs/memory-dashboard.png) | ![Memory Detail](docs/board-detail.png) |
+| ![Full 3D Starfield](https://raw.githubusercontent.com/Shoren-Syi/dsh-plugin-xujie-memory/master/docs/memory-dashboard.png) | ![Memory Detail](https://raw.githubusercontent.com/Shoren-Syi/dsh-plugin-xujie-memory/master/docs/board-detail.png) |
 
 | Browse Timeline · Search by Weight & Keywords |
 | :---: |
-| ![Event Explorer](docs/board-list.png) |
+| ![Event Explorer](https://raw.githubusercontent.com/Shoren-Syi/dsh-plugin-xujie-memory/master/docs/board-list.png) |
 
 </details>
 
 <br />
 
 <div align="center">
-  <img src="docs/assets/metrics-strip-en.svg" alt="Xujie Memory benchmarks: 100% recall, -83.1% tokens, 59 MB RAM, 0 idle calls" width="100%" />
+  <img src="https://raw.githubusercontent.com/Shoren-Syi/dsh-plugin-xujie-memory/master/docs/assets/metrics-strip-en.svg" alt="Xujie Memory benchmarks: 100% recall, -83.1% tokens, 59 MB RAM, 0 idle calls" width="100%" />
 </div>
 
 ---
@@ -80,34 +82,35 @@ Packs context in steady `A→B→C→D→E→Anchor` order (~72% KV cache hit) w
 </td>
 <td width="50%" valign="top">
 
-**🏡 100% Local Heartbeat**
-60s local maintenance + daily `VACUUM INTO` hot backups with **0 idle LLM calls** and fail-open supervision.
+**🎛️ Native DSH Settings Console & Workbench**
+Full control right inside DSH Settings: extraction, budgets, forgetting curves, rank weights, `persona.md` editor, Recall Playground, Memory Doctor, one-click pin/edit/archive, and Markdown/JSON export.
 
 </td>
 </tr>
 </table>
 
 <div align="center">
-  <img src="docs/assets/architecture-en.svg" alt="How a Memory Emerges Naturally in Xujie Memory" width="100%" />
+  <img src="https://raw.githubusercontent.com/Shoren-Syi/dsh-plugin-xujie-memory/master/docs/assets/architecture-en.svg" alt="How a Memory Emerges Naturally in Xujie Memory" width="100%" />
 </div>
 
 ---
 
 ## 🚀 Bring the Little Hippo Home in 60s
 
-1. **Install the plugin & upstream `hippo-proxy` kernel** (no duplicated kernel or binary runtime inside Git):
+1. **Install the plugin & upstream `hippo-proxy` kernel**:
 
 ```bash
-pip install -e .
-# Windows helper (optional portable runtime from Releases or kernel upgrade):
+dsh plugin --profile web add dsh-plugin-xujie-memory
+pip install hippo-proxy
+# Windows optional helper:
 pwsh -File scripts/install-runtime.ps1
 ```
 
-2. **Restart DSH & configure key**: Open **Memory** in the sidebar and set `DEEPSEEK_API_KEY` in DSH Credentials or plugin settings.
+2. **Restart DSH & configure key**: Open **Memory** in the sidebar or **Settings → Hippocampus Memory** to tune every parameter, edit persona, simulate recalls, or export your memories.
 
 ---
 
 ## 📖 Documentation
 
-- **[Detailed Guide (EN)](docs/guide-en.md)** · **[详细指南 (ZH)](docs/guide-zh.md)** · **[Full Manual (ZH)](docs/manual-zh.md)**
-- **[Standalone Kernel `hippo-proxy`](https://github.com/Shoren-Syi/hippo-proxy)** · **[Release Notes](RELEASE.md)** · **[Changelog](CHANGELOG.md)** · **[MIT License](LICENSE)**
+- **[Detailed Guide (EN)](https://github.com/Shoren-Syi/dsh-plugin-xujie-memory/blob/master/docs/guide-en.md)** · **[详细指南 (ZH)](https://github.com/Shoren-Syi/dsh-plugin-xujie-memory/blob/master/docs/guide-zh.md)** · **[Full Manual (ZH)](https://github.com/Shoren-Syi/dsh-plugin-xujie-memory/blob/master/docs/manual-zh.md)**
+- **[Standalone Kernel `hippo-proxy`](https://github.com/Shoren-Syi/hippo-proxy)** · **[Release Notes](https://github.com/Shoren-Syi/dsh-plugin-xujie-memory/blob/master/RELEASE.md)** · **[Changelog](https://github.com/Shoren-Syi/dsh-plugin-xujie-memory/blob/master/CHANGELOG.md)** · **[MIT License](https://github.com/Shoren-Syi/dsh-plugin-xujie-memory/blob/master/LICENSE)**
