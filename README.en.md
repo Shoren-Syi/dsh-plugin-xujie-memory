@@ -101,9 +101,8 @@ Full control right inside DSH Settings: extraction, budgets, forgetting curves, 
 
 ```bash
 dsh plugin --profile web add dsh-plugin-xujie-memory
-pip install hippo-proxy
-# Windows optional helper:
-pwsh -File scripts/install-runtime.ps1
+# Or manually install the upstream hippo-proxy kernel (one-click installer is also built into Settings):
+pip install "hippo-proxy @ git+https://github.com/Shoren-Syi/hippo-proxy.git@main"
 ```
 
 2. **Restart DSH & configure key**: Open **Memory** in the sidebar or **Settings → Hippocampus Memory** to tune every parameter, edit persona, simulate recalls, or export your memories.

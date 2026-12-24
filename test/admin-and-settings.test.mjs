@@ -169,3 +169,41 @@ test('settings page and board enhancement share the same first-visit star prompt
   assert.doesNotMatch(readmeSrc, /\]\(docs\//)
   assert.match(readmeSrc, /https:\/\/raw\.githubusercontent\.com\/Shoren-Syi\/dsh-plugin-xujie-memory\/master\/docs\/assets\/hero-banner-zh\.svg/)
 })
+
+test('未安装 hippo-proxy 时优雅降级为纯 Node 配置/人设/体检模式，不抛 yaml Traceback', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'hippo-fallback-'))
+  const dbPath = join(dir, 'mem.db')
+  const configPath = join(dir, 'config.yaml')
+  const dispatch = createAdminDispatcher({
+    python: '/nonexistent/bare-python',
+    dbPath,
+    configPath,
+    getRuntimeInfo: () => ({ pluginVersion: '1.2.1', ready: false, kernelInstalled: false, python: '/nonexistent/bare-python' }),
+  })
+  try {
+    const cfg = await dispatch('config_get')
+    assert.equal(cfg.ok, true)
+    assert.equal(cfg.fallbackMode, true)
+    assert.equal(cfg.kernelInstalled, false)
+    assert.equal(cfg.config.extract.every_n_turns, 5)
+
+    const saved = await dispatch('config_save', {
+      config: { extract: { every_n_turns: 4 }, deepseek: { api_key: 'sk-fallback-99998888' } },
+    })
+    assert.equal(saved.ok, true)
+    assert.equal(saved.config.extract.every_n_turns, 4)
+    assert.equal(saved.apiKeyInConfig, true)
+    assert.equal(saved.config.deepseek.api_key, '')
+
+    const pSave = await dispatch('persona_save', { text: '# 降级测试人设' })
+    assert.equal(pSave.ok, true)
+    const pGet = await dispatch('persona_get')
+    assert.equal(pGet.text, '# 降级测试人设')
+
+    const doc = await dispatch('doctor')
+    assert.equal(doc.ok, true)
+    assert.equal(doc.kernelInstalled, false)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})

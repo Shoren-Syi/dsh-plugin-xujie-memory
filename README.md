@@ -100,13 +100,11 @@ DSH 设置页内置全量参数控制台（抽取、预算、遗忘曲线、检�
 1. **在 DSH 中安装插件与上游 `hippo-proxy` 内核**：
 
 ```bash
-# 方式 A：通过 DSH 插件命令从 npm 一键安装
+# 方式 A：通过 DSH 插件命令从 npm 一键安装（安装后在设置页可一键安装内核）
 dsh plugin --profile web add dsh-plugin-xujie-memory
 
-# 安装上游 Python 记忆内核（hippo-proxy）
-pip install hippo-proxy
-# Windows 可选：拉取 GitHub Release 便携运行时或升级内核
-pwsh -File scripts/install-runtime.ps1
+# 或手动安装上游 Python 记忆内核（hippo-proxy）
+pip install "hippo-proxy @ git+https://github.com/Shoren-Syi/hippo-proxy.git@main"
 ```
 
 2. **重启 DSH 并配置 Key**：

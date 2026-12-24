@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-xujie-memory",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "叙界记忆：基于 hippo-proxy 内核的 DeepSeek Harness 本地长期记忆插件（三维星图 + 原生【海马体记忆】设置页 + 记忆工作台与召回模拟）。",
   "repository": {
     "type": "git",

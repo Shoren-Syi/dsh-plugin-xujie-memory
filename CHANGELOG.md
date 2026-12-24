@@ -1,5 +1,11 @@
 # 更新日志
 
+## 1.2.1
+
+- 修复（Windows / DSH Desktop）：智能遍历所有候选 Python（`~/.hippo/venv`、系统 Python、`%LOCALAPPDATA%\Programs\Python`、DSH 运行时），优先命中已装有 `hippo-proxy` + `yaml` 的解释器，不再卡死在 DSH 裸 Python 导致 `No module named 'yaml'`
+- 新增：未安装 `hippo-proxy` 内核时，【海马体记忆】设置页自动降级为纯 Node 配置读写模式（5 个配置分区完整可用，不再爆红），并在顶部提供 **「🚀 一键安装海马体内核」**（隔离安装到 `~/.hippo/pylibs`，无需 `git`、不污染系统 Python）
+- 修复：【记忆面板】在内核未就绪或未安装时不再黑底黑字显示“记忆看板暂不可用”，改为深色星海启动引导页，支持一键安装内核并自动刷新进入三维星图
+
 ## 1.2.0
 
 - 新增 DSH 原生设置页 **【海马体记忆】**（`settings.section` + `settings.section.icon`），覆盖核心开关、模型/上游配置、人设 `persona.md` 编辑器、Token 预算与装配配额、抽取策略、艾宾浩斯遗忘动力学、三层检索与 L2 五维排序权重、存疑/好奇/心跳/备份等全量可调参数，修改后自动校验并热重启内核生效，底部常驻 GitHub 点星入口
