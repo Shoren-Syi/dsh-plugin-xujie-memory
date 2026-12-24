@@ -6,7 +6,7 @@
     {
       "name": "dsh-plugin-xujie-memory",
       "title": "叙界记忆（本地长期记忆）",
-      "description": "给 DeepSeek Harness 加本地长期记忆：三层记忆注入、星环看板、可选 QQ 桥接。默认不联网，抽出走你自己的 API key。",
+      "description": "给 DeepSeek Harness 加本地长期记忆：三层记忆注入、三维星环工作台、原生【海马体记忆】全量设置页、召回模拟与可选 QQ 桥接。默认不联网，抽取走你自己的 API key。",
       "author": "Shoren-Syi",
       "homepage": "https://github.com/Shoren-Syi/dsh-plugin-xujie-memory",
       "repository": {
@@ -14,12 +14,12 @@
       },
       "versions": [
         {
-          "version": "1.1.19",
-          "publishTimestamp": 1762579200,
+          "version": "1.2.0",
+          "publishTimestamp": 1798085000,
           "source": {
             "type": "git",
             "url": "https://github.com/Shoren-Syi/dsh-plugin-xujie-memory",
-            "commit": "90c4f4c114532de3ba2475976ba6330e53b27447"
+            "commit": "f4d4b19c632d470f966541d9fb59468fe16bba61"
           },
           "engines": {
             "dsh": ">=0.2.0"
