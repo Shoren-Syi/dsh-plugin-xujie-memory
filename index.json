@@ -14,12 +14,12 @@
       },
       "versions": [
         {
-          "version": "1.2.0",
-          "publishTimestamp": 1798085000,
+          "version": "1.2.1",
+          "publishTimestamp": 1798090151,
           "source": {
             "type": "git",
             "url": "https://github.com/Shoren-Syi/dsh-plugin-xujie-memory",
-            "commit": "f4d4b19c632d470f966541d9fb59468fe16bba61"
+            "commit": "9e791d263edd7ab323a001bd93e5e7041c0dac7c"
           },
           "engines": {
             "dsh": ">=0.2.0"
