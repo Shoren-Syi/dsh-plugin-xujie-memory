@@ -1,5 +1,4 @@
 """Check the actual lightweight npm archive before publication."""
-import json
 import re
 import subprocess
 import tarfile
@@ -46,6 +45,11 @@ def check(path):
 
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as dest:
-        packed = subprocess.check_output([shutil.which("npm"), "pack", "--json", "--ignore-scripts",
-                                          "--pack-destination", dest], cwd=ROOT)
-        check(Path(dest) / json.loads(packed)[0]["filename"])
+        # npm 11 and 12 have different JSON output. Inspect the one file
+        # actually created in our otherwise empty staging directory.
+        subprocess.run([shutil.which("npm"), "pack", "--silent", "--ignore-scripts",
+                        "--pack-destination", dest], cwd=ROOT, check=True)
+        archives = list(Path(dest).glob("*.tgz"))
+        if len(archives) != 1:
+            raise SystemExit("Expected exactly one package archive")
+        check(archives[0])

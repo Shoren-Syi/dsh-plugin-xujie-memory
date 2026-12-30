@@ -6,7 +6,7 @@
     {
       "name": "dsh-plugin-xujie-memory",
       "title": "叙界记忆（本地长期记忆）",
-      "description": "叙界记忆支持本地长期记忆、按需召回与可视化管理。",
+      "description": "按需注入少量线索，本地语义与关键词混合检索，支持自然纠正和反馈复测。",
       "author": "Shoren-Syi",
       "homepage": "https://github.com/Shoren-Syi/dsh-plugin-xujie-memory",
       "repository": {
@@ -14,12 +14,12 @@
       },
       "versions": [
         {
-          "version": "1.2.1",
-          "publishTimestamp": 1798090151,
+          "version": "2.0.0",
+          "publishTimestamp": 1798619182,
           "source": {
             "type": "git",
             "url": "https://github.com/Shoren-Syi/dsh-plugin-xujie-memory",
-            "commit": "9e791d263edd7ab323a001bd93e5e7041c0dac7c"
+            "commit": "4acfd88fb29d6f72350a78214671a2218d6c9d97"
           },
           "engines": {
             "dsh": ">=0.2.0"

@@ -36,8 +36,8 @@ jobs:
           npm test
           npm run test:python
 
-      - name: Ensure npm >= 11.5.1 for OIDC Trusted Publishing
-        run: npm install -g npm@latest && npm --version
+      - name: Install the tested npm CLI for trusted publishing
+        run: npm install -g npm@11.21.3 && npm --version
 
       - name: Check the public archive
         run: npm run check:pack
