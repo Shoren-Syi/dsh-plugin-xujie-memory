@@ -79,6 +79,14 @@ class LocalSemantic(unittest.TestCase):
         self.store.delete_event(hit+1)
         self.assertEqual(self.count(), n)
 
+    def test_immediate_recall_on_startup(self):
+        self.store.add_event(session="s", raw="门卡交给了前台保管。", summary="门卡交给了前台保管。")
+        self.index.warm(self.db)
+        packed, _, meta = assemble(self.store, "s", "门卡交给了谁？", self.index)
+        self.assertIn("前台", packed.text)
+        self.wait()
+        self.assertTrue(self.index.wait_for_encoder(0))
+
     def test_corrupt_model_falls_back_locally(self):
         self.index.folder = self.db.parent
         self.index.load()

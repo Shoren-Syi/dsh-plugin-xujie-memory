@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dsh-plugin-xujie-memory"
-version = "2.0.0"
+version = "2.0.1"
 description = "DeepSeek Harness long-term memory plugin powered by hippo-proxy."
 requires-python = ">=3.11"
 dependencies = [

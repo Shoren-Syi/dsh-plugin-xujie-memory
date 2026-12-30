@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-xujie-memory",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "叙界记忆 · DeepSeek Harness 本地长期记忆，默认在本机整理、混合检索、自动纠偏与评测，按需注入少量摘要。",
   "repository": {
     "type": "git",

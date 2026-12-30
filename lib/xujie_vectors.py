@@ -118,6 +118,7 @@ class SemanticIndex:
         self.queue = threading.Lock()
         self.folder = model_dir(db)
         self.encoder = None
+        self.loaded = threading.Event()
         self.status = "missing" if enabled else "disabled"
         self.lock = threading.Lock()
 
@@ -133,6 +134,15 @@ class SemanticIndex:
                 self.status = "ready"
             except Exception:
                 self.status = "error"
+            finally:
+                self.loaded.set()
+
+    def wait_for_encoder(self, timeout=1.15):
+        # The first user turn can arrive before ONNX finishes loading.
+        # Do not wait for indexing, and never stall on missing files.
+        if self.status == "loading":
+            self.loaded.wait(timeout)
+        return self.status == "ready"
 
     def _live(self, store):
         return self.db is not None and Path(store.cfg.db_path).resolve() == self.db
@@ -141,7 +151,9 @@ class SemanticIndex:
         if not self.folder.is_dir() or self.status == "disabled":
             return
         self.db = Path(db).resolve() if db else None
-        self.status = "loading"
+        if self.encoder is None:
+            self.loaded.clear()
+            self.status = "loading"
         self.refresh()
 
     def refresh(self):

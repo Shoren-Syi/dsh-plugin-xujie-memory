@@ -162,6 +162,21 @@ class LocalMemory(unittest.TestCase):
         self.assertEqual(self.pack("帮我查一下太空望远镜的历史")[0].total_tokens, 0)
         self.assertFalse(self.pack("帮我点一份外卖", "bob")[1])
 
+    def test_only_first_relevant_query_waits_for_local_encoder(self):
+        from unittest.mock import Mock
+        self.index.status = "loading"
+        self.index.wait_for_encoder = Mock(return_value=False)
+        self.pack("旧事件在哪里？")
+        self.index.wait_for_encoder.assert_not_called()
+        self.note("旧事件记录在操作手册。")
+        self.pack("谢谢")
+        self.index.wait_for_encoder.assert_not_called()
+        self.assertIn("操作手册", self.pack("旧事件记录在哪里？")[0].text)
+        self.index.wait_for_encoder.assert_called_once()
+        self.index.status = "error"
+        self.assertIn("操作手册", self.pack("旧事件记录在哪里？")[0].text)
+        self.index.wait_for_encoder.assert_called_once()
+
     def test_cross_session_shares_only_requested_structured_value(self):
         self.cfg.retrieve.cross_session = True
         self.say("我是工程师。")
@@ -200,6 +215,18 @@ class LocalMemory(unittest.TestCase):
         self.assertNotIn("晚霞", p.text)
         self.assertEqual(items[0]["id"], first)
         self.assertFalse(self.store.get_event(second).archived)
+
+    def test_correction_when_host_assembles_before_recording_turn(self):
+        self.say("我住在杭州。")
+        self.respond("我住在哪？", "你住在杭州。")
+        query = "记错了，不是杭州，是苏州。"
+        auto.record(self.store, dict(id=str(uuid.uuid4()), session=self.session, query=query,
+                                    items=[], search=query, retry=False, tokens=0, compact=True))
+        self.say(query)
+        self.assertEqual(auto.report(self.store)["statistics"]["corrections"], 1)
+        prompt = self.pack("我现在住在哪里？")[0].text
+        self.assertIn("苏州", prompt)
+        self.assertNotIn("杭州", prompt)
 
     def test_correction_is_grounded_and_survives_reopen(self):
         self.say("我住在杭州。")

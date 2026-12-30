@@ -321,6 +321,12 @@ def assemble(store, session, query, index=None, *, preview=False):
     search = auto.plan(store, session, query, options) if store.active else auto.SearchPlan(query)
     if store.active:
         if not degraded and query.strip() and cfg.pack.memory_tokens > 0:
+            if (options["semantic"] and index and index.status == "loading"
+                    and (not options["economy"] or options["prompt_tokens"] > 0)
+                    and not auto.CHITCHAT.match(query.strip())
+                    and store.conn.execute("SELECT 1 FROM events WHERE session=? AND archived=0 "
+                                           "AND superseded_by IS NULL LIMIT 1", (session,)).fetchone()):
+                index.wait_for_encoder()
             store.ranking, meta = rank(
                 store, session, search.question, index if options["semantic"] else None,
                 automatic=options["automatic"], skip=search.skip)

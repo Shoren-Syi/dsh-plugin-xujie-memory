@@ -17,7 +17,7 @@
 ## 用 DSH 命令行安装轻量版
 
 ```sh
-dsh plugin --profile desktop add dsh-plugin-xujie-memory@2.0.0
+dsh plugin --profile desktop add dsh-plugin-xujie-memory@2.0.1
 ```
 
 使用其他配置时将 `desktop` 换成已有的配置名。重启 DSH。轻量版需要 Python 3.11 或更新版本，建议 3.12。首次安装若缺少内核，在「海马体记忆」设置中点安装并启动。需要中文语义检索时，在「回想记录与评测」点安装本地模型。两个安装步骤需要联网下载依赖。语义组件未就绪时仍可用关键词和同义词。

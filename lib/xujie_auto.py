@@ -209,10 +209,11 @@ def observe_reply(store, session, delivery, reply):
 
 
 def recent(store, session, query):
-    # No attribution across sessions, intervening user messages, or long gaps.
+    # DSH can assemble the new prompt before recording its user turn. Only
+    # consider a completed reply, then require adjacency in the same session.
     row = store.conn.execute("""SELECT r.*,o.search,o.used,o.reply_idx,o.reaction FROM xujie_receipts r
         JOIN xujie_observations o ON r.id=o.id WHERE r.session=? AND r.created>?
-        ORDER BY r.created DESC LIMIT 1""", (session, time.time_ns() - 3600 * 10**9)).fetchone()
+        AND o.reply_idx IS NOT NULL ORDER BY r.created DESC LIMIT 1""", (session, time.time_ns() - 3600 * 10**9)).fetchone()
     if not row or row["reply_idx"] is None:
         return None
     distance = store.last_turn_idx(session) - row["reply_idx"]

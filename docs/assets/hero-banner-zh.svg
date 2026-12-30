@@ -225,7 +225,7 @@
     <text x="54" y="155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="62" font-weight="800" letter-spacing="-0.8" fill="url(#titleGrad)">叙界记忆</text>
     <g transform="translate(324, 120)">
       <rect x="0" y="0" width="76" height="29" rx="14.5" fill="#231f42" stroke="#fda4af" stroke-opacity="0.65" stroke-width="1.1" />
-      <text x="38" y="19" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#fecdd3">v2.0.0</text>
+      <text x="38" y="19" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#fecdd3">v2.0.1</text>
     </g>
   <text x="414" y="150" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="700" letter-spacing="2.2" fill="#c4b5fd" fill-opacity="0.85">XUJIE MEMORY</text>
 

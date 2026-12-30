@@ -8,7 +8,7 @@ param(
   [string]$DataDir = (Join-Path $env:USERPROFILE '.hippo'),
   [string]$DshApp = (Join-Path $env:LOCALAPPDATA 'Programs/DeepSeek Harness'),
   [string]$PythonExe,
-  [string]$Archive = (Join-Path $PSScriptRoot 'dsh-plugin-xujie-memory-2.0.0.tgz')
+  [string]$Archive = (Join-Path $PSScriptRoot 'dsh-plugin-xujie-memory-2.0.1.tgz')
 )
 $ErrorActionPreference = 'Stop'
 if (-not $IsWindows) { throw '此离线包只适用于 Windows x64。' }
@@ -27,7 +27,7 @@ if ($expected -notmatch '^[a-f0-9]{64}$' -or (Get-FileHash -LiteralPath $Archive
 }
 $profileDir = Join-Path $DshHome "profiles/$ProfileName"
 $versions = Join-Path $DataDir 'packages'
-$target = Join-Path $versions ("dsh-plugin-xujie-memory-2.0.0-" + $expected.Substring(0,12) + ".tgz")
+$target = Join-Path $versions ("dsh-plugin-xujie-memory-2.0.1-" + $expected.Substring(0,12) + ".tgz")
 $backup = Join-Path $DataDir ('upgrade-backups/' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
 $beforeHome = $env:DSH_HOME
 $beforeElectron = $env:ELECTRON_RUN_AS_NODE
@@ -49,10 +49,10 @@ try {
   if ($LASTEXITCODE) { throw "DSH 安装未完成。升级前备份在 $backup" }
   $manifest = Get-Content -LiteralPath (Join-Path $profileDir 'package.json') -Raw | ConvertFrom-Json
   $installed = Get-Content -LiteralPath (Join-Path $profileDir 'node_modules/dsh-plugin-xujie-memory/package.json') -Raw | ConvertFrom-Json
-  if ($installed.version -ne '2.0.0' -or $manifest.dsh.profile.bundles -notcontains 'dsh-plugin-xujie-memory') {
+  if ($installed.version -ne '2.0.1' -or $manifest.dsh.profile.bundles -notcontains 'dsh-plugin-xujie-memory') {
     throw "DSH 未启用预期版本。升级前备份在 $backup"
   }
-  Write-Host '叙界记忆 2.0.0 已安装。请完全退出并重新打开 DSH，直接聊天即可。' -ForegroundColor Green
+  Write-Host '叙界记忆 2.0.1 已安装。请完全退出并重新打开 DSH，直接聊天即可。' -ForegroundColor Green
   Write-Host "备份目录  $backup"
   Write-Host '默认不调用付费抽取模型。请保留 .hippo/packages 下的插件包。'
 } finally {
