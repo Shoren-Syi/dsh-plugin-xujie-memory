@@ -4,12 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dsh-plugin-xujie-memory"
-version = "1.2.1"
+version = "2.0.0"
 description = "DeepSeek Harness long-term memory plugin powered by hippo-proxy."
 requires-python = ">=3.11"
 dependencies = [
-    "hippo-proxy @ git+https://github.com/Shoren-Syi/hippo-proxy.git@main",
+    "hippo-proxy @ git+https://github.com/Shoren-Syi/hippo-proxy.git@02139b5f760ca0a7735dac5715f1ea154ff34466",
 ]
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "pytest-asyncio>=0.23"]
+
+[tool.setuptools]
+packages = []

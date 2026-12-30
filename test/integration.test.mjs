@@ -1,13 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
-import { mkdtempSync } from 'node:fs'
+import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { buildPythonEnv, managedPylibsDir } from '../lib/runtime-helpers.js'
 import { __test } from '../lib/index.js'
 
 const PY = __test.resolvePython({})
-const PORT = 8791
+const PORT = await __test.pickPort(8791)
 const BASE = `http://127.0.0.1:${PORT}`
 
 async function waitHealth(ms = 12000) {
@@ -37,15 +38,20 @@ test('真内核 HTTP 往返：health → event → assemble', async (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'hippo-integ-'))
   const db = join(dir, 'mem.db')
   const child = spawn(PY, ['-m', 'hippo.dsh_kernel', '--db', db, '--port', String(PORT)], {
-    env: { ...process.env, PYTHONPATH: __test.PACKAGE_ROOT, HIPPO_LOG: 'off', PYTHONIOENCODING: 'utf-8', HIPPO_KERNEL_INSTANCE: 'integration-instance', HIPPO_EXTRACT_API_KEY: 'integration-test-key' },
-    stdio: 'ignore',
+    env: { ...buildPythonEnv(process.env, managedPylibsDir()), HIPPO_LOG: 'off', PYTHONIOENCODING: 'utf-8', HIPPO_KERNEL_INSTANCE: 'integration-instance', HIPPO_EXTRACT_API_KEY: 'integration-test-key' },
+    stdio: 'ignore', windowsHide: true,
   })
-  t.after(() => {
+  t.after(async () => {
     try {
-      child.kill()
+      if (child.exitCode === null && !child.signalCode) {
+        const closed = new Promise(resolve => child.once('close', resolve))
+        child.kill()
+        await closed
+      }
     } catch {
       /* 已退出 */
     }
+    rmSync(dir, { recursive: true, force: true, maxRetries: 4 })
   })
 
   const health = await waitHealth()

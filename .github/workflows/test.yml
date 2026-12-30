@@ -26,4 +26,8 @@ jobs:
           node-version: "22"
 
       - name: Plugin tests
-        run: node --test test/*.test.mjs
+        run: |
+          npm ci --ignore-scripts
+          npm test
+          npm run test:python
+          npm run check:pack

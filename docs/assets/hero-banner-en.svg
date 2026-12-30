@@ -220,13 +220,13 @@
     <text x="54" y="155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="-0.8" fill="url(#titleGrad)">Xujie Memory</text>
     <g transform="translate(448, 120)">
       <rect x="0" y="0" width="76" height="29" rx="14.5" fill="#231f42" stroke="#fda4af" stroke-opacity="0.65" stroke-width="1.1" />
-      <text x="38" y="19" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#fecdd3">v1.1.19</text>
+      <text x="38" y="19" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#fecdd3">v2.0.0</text>
     </g>
 
 
     <!-- Poetic Quote + Warm Subtitle -->
     <text x="54" y="204" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="19.5" font-weight="700" fill="#fef3c7">“Let memory emerge naturally — beyond the context window.”</text>
-    <text x="56" y="236" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="14.6" font-weight="400" fill="#cbd5e1">Remembers your stories, quirks &amp; promises, forgets gently like humans, and glows in a 3D starfield.</text>
+    <text x="56" y="236" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="14.6" font-weight="400" fill="#cbd5e1">Local recall for facts, preferences and plans, with feedback from your conversations.</text>
 
     <!-- Bottom Warm Pills -->
   <g transform="translate(56, 274)">
@@ -237,7 +237,7 @@
   <g transform="translate(202, 274)">
     <rect x="0" y="0" width="148" height="34" rx="17" fill="#131b36" fill-opacity="0.88" stroke="#fde68a" stroke-opacity="0.46" stroke-width="1.1" />
     <circle cx="16" cy="17" r="3.8" fill="#fde68a" />
-    <text x="28" y="21.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f1f5f9">Gentle Forgetting</text>
+    <text x="28" y="21.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f1f5f9">Corrections</text>
   </g>
   <g transform="translate(362, 274)">
     <rect x="0" y="0" width="136" height="34" rx="17" fill="#131b36" fill-opacity="0.88" stroke="#86efdb" stroke-opacity="0.46" stroke-width="1.1" />
@@ -247,7 +247,7 @@
   <g transform="translate(510, 274)">
     <rect x="0" y="0" width="154" height="34" rx="17" fill="#131b36" fill-opacity="0.88" stroke="#f9a8d4" stroke-opacity="0.46" stroke-width="1.1" />
     <circle cx="16" cy="17" r="3.8" fill="#f9a8d4" />
-    <text x="28" y="21.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f1f5f9">100% Local SQLite</text>
+    <text x="28" y="21.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f1f5f9">Local SQLite</text>
   </g>
   </g>
 

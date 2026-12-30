@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugin-xujie-memory",
-  "version": "1.2.1",
-  "description": "叙界记忆：基于 hippo-proxy 内核的 DeepSeek Harness 本地长期记忆插件（三维星图 + 原生【海马体记忆】设置页 + 记忆工作台与召回模拟）。",
+  "version": "2.0.0",
+  "description": "叙界记忆 · DeepSeek Harness 本地长期记忆，默认在本机整理、混合检索、自动纠偏与评测，按需注入少量摘要。",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Shoren-Syi/dsh-plugin-xujie-memory.git"
@@ -20,11 +20,16 @@
   "files": [
     "lib/**/*.js",
     "lib/**/*.py",
-    "scripts/install-runtime.ps1",
+    "lib/**/*.html",
+    "runtime/win32-x64/cp312.zip",
+    "runtime/win32-x64/cp312.zip.sha256",
+    "docs/notices/",
     "cordis.patch.yml",
     "LICENSE",
     "README.md",
-    "RELEASE.md"
+    "RELEASE.md",
+    "README.en.md",
+    "docs/v2.md"
   ],
   "dsh": {
     "bundle": {
@@ -52,5 +57,17 @@
     "hippocampus",
     "hippo-proxy",
     "xujie"
-  ]
+  ],
+  "dependencies": {
+    "yaml": "^2.9.1"
+  },
+  "bundleDependencies": [
+    "yaml"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:python": "python -m unittest discover -s test -p \"*_regression.py\"",
+    "test:semantic": "python test/vector_integration.py",
+    "check:pack": "python scripts/check-package.py"
+  }
 }

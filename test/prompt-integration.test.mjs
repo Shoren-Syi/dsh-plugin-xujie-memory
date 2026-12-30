@@ -5,6 +5,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { createServer } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { buildPythonEnv, managedPylibsDir } from '../lib/runtime-helpers.js'
 import { apply, __test } from '../lib/index.js'
 
 async function freePort() {
@@ -19,13 +20,19 @@ test('cold start assembles current inbox query before prompt is sent', { timeout
   const dir = mkdtempSync(join(tmpdir(), 'hippo-prompt-'))
   const db = join(dir, 'mem.db')
   const python = __test.resolvePython({})
+  const previous = process.env.PYTHONPATH
+  process.env.PYTHONPATH = buildPythonEnv(process.env, managedPylibsDir()).PYTHONPATH || ''
+  t.after(() => {
+    if (previous == null) delete process.env.PYTHONPATH
+    else process.env.PYTHONPATH = previous
+  })
   const setup = spawnSync(python, ['-c', [
     'import sys', 'from hippo.config import Config', 'from hippo.core.store import Store',
     'cfg=Config(); cfg.db_path=sys.argv[1]',
     's=Store.open(cfg.db_path,cfg)',
     "s.add_event(session='session-1', raw='The code is BLUE-PINEAPPLE', summary='The code is BLUE-PINEAPPLE', keywords='code BLUE-PINEAPPLE', pinned=1)",
     's.close()',
-  ].join('; '), db], { cwd: __test.PACKAGE_ROOT, encoding: 'utf8', env: { ...process.env, HIPPO_LOG: 'off' } })
+  ].join('; '), db], { cwd: __test.PACKAGE_ROOT, encoding: 'utf8', windowsHide: true, env: { ...process.env, HIPPO_LOG: 'off' } })
   assert.equal(setup.status, 0, setup.stderr)
   const callbacks = new Map(), disposers = []
   let section

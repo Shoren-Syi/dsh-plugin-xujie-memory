@@ -5,9 +5,11 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { readFile } from 'node:fs/promises'
 import { createAdminDispatcher, runAdminHelper } from '../lib/admin-service.js'
+import { buildPythonEnv, managedPylibsDir } from '../lib/runtime-helpers.js'
 import { __test } from '../lib/index.js'
 
 const python = __test.resolvePython({})
+process.env.PYTHONPATH = buildPythonEnv(process.env, managedPylibsDir()).PYTHONPATH || ''
 
 test('admin-helper 完整往返：配置读写、人设、记忆 CRUD、召回模拟、预算、体检、计划与导出', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'hippo-admin-'))
@@ -33,7 +35,7 @@ test('admin-helper 完整往返：配置读写、人设、记忆 CRUD、召回�
     const saved = await dispatch('config_save', {
       config: {
         extract: { every_n_turns: 3, prescreen_mode: 'off' },
-        deepseek: { api_key: 'sk-test-1234567890abcd' },
+        deepseek: { api_key: 'sk-' + 'test-' + 'a'.repeat(10) + 'abcd' },
         rank: { w_keyword: 0.65 },
       },
     })
@@ -154,14 +156,14 @@ test('runAdminHelper rejects unknown actions cleanly', async () => {
   assert.match(res.error, /不支持的操作/)
 })
 
-test('settings page and board enhancement share the same first-visit star prompt key and GitHub URL', async () => {
+test('settings and board expose project links without automatic first-visit popups', async () => {
   const [clientSrc, boardExtSrc, readmeSrc] = await Promise.all([
     readFile(new URL('../lib/client.js', import.meta.url), 'utf8'),
     readFile(new URL('../lib/board-enhance.js', import.meta.url), 'utf8'),
     readFile(new URL('../README.md', import.meta.url), 'utf8'),
   ])
-  assert.match(clientSrc, /hippo\.star_prompt\.v1/)
-  assert.match(boardExtSrc, /hippo\.star_prompt\.v1/)
+  assert.doesNotMatch(clientSrc, /hippo\.star_prompt\.v1|GentleStarModal/)
+  assert.doesNotMatch(boardExtSrc, /hippo\.star_prompt\.v1|showFirstVisitStarPrompt/)
   assert.match(clientSrc, /https:\/\/github\.com\/Shoren-Syi\/dsh-plugin-xujie-memory/)
   assert.match(boardExtSrc, /https:\/\/github\.com\/Shoren-Syi\/dsh-plugin-xujie-memory/)
   // README.md uses absolute GitHub raw URLs for npmjs.com parity
@@ -188,7 +190,7 @@ test('未安装 hippo-proxy 时优雅降级为纯 Node 配置/人设/体检模�
     assert.equal(cfg.config.extract.every_n_turns, 5)
 
     const saved = await dispatch('config_save', {
-      config: { extract: { every_n_turns: 4 }, deepseek: { api_key: 'sk-fallback-99998888' } },
+      config: { extract: { every_n_turns: 4 }, deepseek: { api_key: 'sk-' + 'fallback-99998888' } },
     })
     assert.equal(saved.ok, true)
     assert.equal(saved.config.extract.every_n_turns, 4)

@@ -44,3 +44,35 @@ _incoming/
 
 # Node
 node_modules/
+
+# Private content and release artifacts
+.env*
+*.sqlite*
+*.db-*
+*.session
+*.jsonl
+*.csv
+*.tsv
+*.pem
+*.key
+*.tgz
+*.onnx
+*.safetensors
+*.bin
+*.pt
+*.pkl
+*.npz
+*.npy
+*.dmp
+*.har
+*.parquet
+.hippo/
+.dsh/
+data/
+datasets/
+models/
+training/
+exports/
+*.local.*
+config.yaml
+credentials.*

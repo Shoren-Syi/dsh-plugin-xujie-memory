@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        感谢反馈！填写以下信息能帮助我们更快定位问题。
+        请只提供虚构复现步骤，勿上传原始日志、配置、聊天内容或数据库。填写以下信息能帮助我们更快定位问题。
         > 如果你使用的是独立代理 / MCP Server（非 DSH 插件），请前往 [Shoren-Syi/hippo-proxy](https://github.com/Shoren-Syi/hippo-proxy/issues) 提交。
 
   - type: textarea
@@ -23,7 +23,7 @@ body:
     attributes:
       label: 环境信息
       description: 操作系统、DSH 版本、叙界记忆插件版本（可在面板「状态」页查看）
-      placeholder: 例如：Windows 11 x64 / DSH 0.2.x / dsh-plugin-xujie-memory 1.1.19
+      placeholder: 例如：Windows 11 x64 / DSH 0.2.x / dsh-plugin-xujie-memory 2.0.0
     validations:
       required: true
 
@@ -41,6 +41,6 @@ body:
   - type: textarea
     id: logs
     attributes:
-      label: 内核日志片段（注意脱敏！）
-      description: 请附上 `~/.hippo/kernel.log` 中最近的报错段落。提交前请务必移除任何 API Key 或隐私对话内容。
+      label: 错误摘要（可选）
+      description: 请概述错误类型和复现条件，勿附原始日志。
       render: text

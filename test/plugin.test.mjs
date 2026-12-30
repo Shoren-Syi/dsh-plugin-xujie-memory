@@ -54,8 +54,8 @@ test('DSH credentials service resolves key without reading its private file', as
   delete process.env.DEEPSEEK_API_KEY
   try {
     const seen = []
-    const ctx = { get(name) { assert.equal(name, 'credentials'); return { async resolve(ref) { seen.push(ref); return { value: 'sk-from-service' } } } } }
-    assert.equal(await __test.resolveHostApiKey(ctx), 'sk-from-service')
+    const ctx = { get(name) { assert.equal(name, 'credentials'); return { async resolve(ref) { seen.push(ref); return { value: 'fixture-from-service' } } } } }
+    assert.equal(await __test.resolveHostApiKey(ctx), 'fixture-from-service')
     assert.deepEqual(seen, ['DEEPSEEK_API_KEY'])
     assert.equal(await __test.resolveHostApiKey(ctx, { apiKey: 'sk-explicit' }), 'sk-explicit')
     assert.equal(seen.length, 1)

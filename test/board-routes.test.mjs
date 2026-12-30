@@ -26,7 +26,14 @@ test('board routes return real data, fail closed, inject enhancement, and dispos
 
   const ext = await routes.get('/api/hippo.board.ext.js').fetch()
   assert.equal(ext.status, 200)
-  assert.match(await ext.text(), /hippo\.star_prompt\.v1/)
+  assert.match(await ext.text(), /hxBtnReview/)
+  const review = await routes.get('/api/hippo.review').fetch()
+  assert.equal(review.headers.get('cache-control'), 'no-store')
+  assert.match(await review.text(), /hippo\.review\.js/)
+  const reviewScript = await (await routes.get('/api/hippo.review.js').fetch()).text()
+  assert.doesNotMatch(reviewScript, /innerHTML/)
+  assert.match(reviewScript, /evaluate_personal/)
+  new vm.Script(reviewScript)
 
   assert.equal((await (await routes.get('/api/hippo.board.data').fetch()).json()).counts.events, 7)
 

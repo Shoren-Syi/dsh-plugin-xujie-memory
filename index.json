@@ -1,12 +1,12 @@
 {
   "format": 1,
   "title": "叙界记忆 · 插件索引",
-  "description": "Shoren-Syi 的 DSH 插件索引（记忆 / 看板 / QQ 桥接）。",
+  "description": "DeepSeek Harness 本地长期记忆插件",
   "plugins": [
     {
       "name": "dsh-plugin-xujie-memory",
       "title": "叙界记忆（本地长期记忆）",
-      "description": "给 DeepSeek Harness 加本地长期记忆：三层记忆注入、三维星环工作台、原生【海马体记忆】全量设置页、召回模拟与可选 QQ 桥接。默认不联网，抽取走你自己的 API key。",
+      "description": "叙界记忆支持本地长期记忆、按需召回与可视化管理。",
       "author": "Shoren-Syi",
       "homepage": "https://github.com/Shoren-Syi/dsh-plugin-xujie-memory",
       "repository": {

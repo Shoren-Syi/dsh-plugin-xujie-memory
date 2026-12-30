@@ -19,10 +19,13 @@ from typing import Any
 
 import yaml
 
+import xujie_feedback as feedback
+
 from hippo import __version__ as HIPPO_VERSION
 from hippo.config import Config, load_config
 from hippo.core import budget as budget_mod
 from hippo.core.db import supports_trigram
+from hippo.core.keywords import clean_keywords
 from hippo.core.pack import pack as pack_context
 from hippo.core.rank import explain as explain_rank
 from hippo.core.rank import l2_search
@@ -75,14 +78,56 @@ def _open_store(db_path: Path, cfg: Config) -> Store:
     return Store.open(db_path, cfg)
 
 
+def _read_config(path: Path) -> dict[str, Any]:
+    if not path.exists():
+        return {}
+    try:
+        raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+        if raw is None:
+            return {}
+        if not isinstance(raw, dict):
+            raise TypeError()
+        # Fold the kernel's alias into deepseek before revealing or saving config.
+        if "upstream" in raw:
+            upstream = raw.pop("upstream")
+            raw["deepseek"] = _deep_merge(upstream, raw.get("deepseek", {}))
+        if not isinstance(raw.get("deepseek", {}), dict):
+            raise TypeError()
+        return raw
+    except (OSError, UnicodeError, yaml.YAMLError, TypeError, ValueError, AttributeError):
+        raise ValueError("无法读取 config.yaml，请检查文件权限和 YAML 格式。已保留原文件。") from None
+
+
 def _load_cfg(db_path: Path, cfg_path: Path) -> Config:
-    cfg = load_config(cfg_path) if cfg_path.exists() else load_config(None)
+    cfg = load_config(cfg_path)
     cfg.db_path = str(db_path)
     return cfg
 
 
+def _validate(raw: dict[str, Any], db_path: Path) -> Config:
+    from pydantic import ValidationError
+    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+    opts = raw.get("xujie", {})
+    if not isinstance(opts, dict) or any(type(opts.get(k, v)) is not type(v) for k, v in feedback.DEFAULTS.items()):
+        raise ValueError("记忆开关必须是布尔值，注入上限必须为整数")
+    if not 0 <= opts.get("prompt_tokens", 200) <= 600:
+        raise ValueError("省钱模式的注入上限范围为 0–600")
+    try:
+        cfg = Config(**{**raw, "db_path": str(db_path)})
+        ZoneInfo(cfg.timezone)
+        return cfg
+    except ValidationError as exc:
+        # Do not echo input_value (it can be the whole config, including the key).
+        fields = [".".join(map(str, e["loc"])) for e in exc.errors(include_input=False)]
+        raise ValueError("配置校验失败，请检查 " + "、".join(fields)) from None
+    except (ZoneInfoNotFoundError, ValueError):
+        raise ValueError("配置校验失败，请检查 timezone 时区名称") from None
+
+
 def _sanitize_config_for_ui(cfg: Config, cfg_path: Path) -> dict[str, Any]:
     data = cfg.model_dump()
+    data["xujie"] = {**feedback.DEFAULTS, **data.get("xujie", {})}
     raw_key = str(data.get("deepseek", {}).get("api_key") or "")
     if isinstance(data.get("deepseek"), dict):
         data["deepseek"]["api_key"] = ""
@@ -94,19 +139,24 @@ def _sanitize_config_for_ui(cfg: Config, cfg_path: Path) -> dict[str, Any]:
         "apiKeyInConfig": bool(raw_key.strip()),
         "apiKeyMasked": _mask_key(raw_key),
         "config": data,
-        "defaults": Config(db_path=str(cfg.db_path)).model_dump(),
+        "defaults": {**Config(db_path=str(cfg.db_path)).model_dump(), "xujie": feedback.DEFAULTS},
     }
 
 
 def _atomic_write_text(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + f".tmp.{os.getpid()}")
-    tmp.write_text(text, encoding="utf-8")
-    os.replace(tmp, path)
+    try:
+        with os.fdopen(os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600),
+                       "w", encoding="utf-8") as out:
+            out.write(text)
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 def handle_config_get(db_path: Path, cfg_path: Path, _params: dict[str, Any]) -> dict[str, Any]:
-    cfg = _load_cfg(db_path, cfg_path)
+    cfg = _validate(_read_config(cfg_path), db_path)
     return _sanitize_config_for_ui(cfg, cfg_path)
 
 
@@ -115,14 +165,9 @@ def handle_config_save(db_path: Path, cfg_path: Path, params: dict[str, Any]) ->
     if not isinstance(patch, dict):
         return {"ok": False, "error": "config 必须是对象"}
 
-    existing: dict[str, Any] = {}
-    if cfg_path.exists():
-        try:
-            loaded = yaml.safe_load(cfg_path.read_text(encoding="utf-8")) or {}
-            if isinstance(loaded, dict):
-                existing = loaded
-        except Exception:
-            existing = {}
+    if "upstream" in patch:
+        return {"ok": False, "error": "请使用 deepseek 配置对象"}
+    existing = _read_config(cfg_path)
 
     # Preserve existing config.yaml api_key unless user explicitly replaces or clears it
     existing_key = ""
@@ -138,16 +183,7 @@ def handle_config_save(db_path: Path, cfg_path: Path, params: dict[str, Any]) ->
         elif not new_key and existing_key:
             merged["deepseek"]["api_key"] = existing_key
 
-    # Keep db_path aligned unless explicitly overridden
-    if not merged.get("db_path"):
-        merged["db_path"] = str(db_path)
-
-    # Validate strictly via Pydantic Config before touching disk
-    try:
-        validated = Config(**merged)
-    except Exception as exc:
-        return {"ok": False, "error": f"配置校验失败：{exc}"}
-
+    validated = _validate(merged, db_path)
     dump_data = validated.model_dump()
     header = (
         "# 叙界记忆 · 海马体内核配置（由 DSH 设置页自动维护）\n"
@@ -168,13 +204,8 @@ def handle_config_save(db_path: Path, cfg_path: Path, params: dict[str, Any]) ->
 def handle_config_reset(db_path: Path, cfg_path: Path, params: dict[str, Any]) -> dict[str, Any]:
     keep_key = bool(params.get("keepApiKey", True))
     existing_key = ""
-    if keep_key and cfg_path.exists():
-        try:
-            loaded = yaml.safe_load(cfg_path.read_text(encoding="utf-8")) or {}
-            if isinstance(loaded, dict) and isinstance(loaded.get("deepseek"), dict):
-                existing_key = str(loaded["deepseek"].get("api_key") or "")
-        except Exception:
-            existing_key = ""
+    if keep_key:
+        existing_key = str(_read_config(cfg_path).get("deepseek", {}).get("api_key") or "")
     fresh = Config(db_path=str(db_path))
     if existing_key:
         fresh.deepseek.api_key = existing_key
@@ -247,7 +278,7 @@ def handle_remember(db_path: Path, cfg_path: Path, params: dict[str, Any]) -> di
             session=session,
             event_time=now,
             tier=1 if pinned or weight >= cfg.weight.hot else 2,
-            weight=weight,
+            weight=weight, w0=weight,
             keywords=keywords,
             summary=summary,
             raw=text,
@@ -255,6 +286,7 @@ def handle_remember(db_path: Path, cfg_path: Path, params: dict[str, Any]) -> di
             kind="event",
             pinned=pinned,
         )
+        feedback.invalidate(store, session)
         return {"ok": True, "id": eid, "session": session, "pinned": pinned}
     finally:
         store.close()
@@ -269,7 +301,12 @@ def handle_pin(db_path: Path, cfg_path: Path, params: dict[str, Any]) -> dict[st
     cfg = _load_cfg(db_path, cfg_path)
     store = _open_store(db_path, cfg)
     try:
-        state = store.set_pinned(event_id, pinned)
+        with store.tx():
+            ev = store.get_event(event_id)
+            if not ev or ev.archived:
+                return {"ok": False, "error": f"事件 #{event_id} 不存在或已归档"}
+            state = store.set_pinned(event_id, pinned)
+            feedback.invalidate(store, ev.session)
         return {"ok": True, "id": event_id, "pinned": state}
     finally:
         store.close()
@@ -288,10 +325,10 @@ def handle_update_event(db_path: Path, cfg_path: Path, params: dict[str, Any]) -
     store = _open_store(db_path, cfg)
     try:
         ev = store.get_event(event_id)
-        if not ev:
+        if not ev or ev.archived:
             return {"ok": False, "error": f"事件 #{event_id} 不存在"}
         new_summary = str(summary).strip() if summary is not None else ev.summary
-        new_keywords = str(keywords).strip() if keywords is not None else ev.keywords
+        new_keywords = " ".join(clean_keywords(str(keywords))) if keywords is not None else ev.keywords
         if not new_summary:
             return {"ok": False, "error": "摘要不能为空"}
         with store.tx():
@@ -299,16 +336,19 @@ def handle_update_event(db_path: Path, cfg_path: Path, params: dict[str, Any]) -
                 "UPDATE events SET summary = ?, keywords = ? WHERE id = ?",
                 (new_summary, new_keywords, event_id),
             )
-            # Keep kw_index aligned if present
-            try:
+            # Rebuild in the same transaction as the edit. Values (dates, IDs,
+            # etc.) are indexed independently from visible keywords by Store.
+            if keywords is not None:
+                tokens = {w.lower() for w in (new_keywords + " " + ev.key_values).split()}
                 store.conn.execute("DELETE FROM kw_index WHERE event_id = ?", (event_id,))
-                for kw in {w.strip().lower() for w in new_keywords.split() if w.strip()}:
-                    store.conn.execute(
-                        "INSERT OR IGNORE INTO kw_index(kw, event_id) VALUES (?, ?)",
-                        (kw, event_id),
-                    )
-            except sqlite3.OperationalError:
-                pass
+                store.conn.executemany(
+                    "INSERT OR IGNORE INTO kw_index(token, event_id) VALUES (?, ?)",
+                    [(token, event_id) for token in tokens],
+                )
+            if new_summary != ev.summary:
+                feedback.edited(store, ev.session, event_id)
+            elif new_keywords != ev.keywords:
+                feedback.invalidate(store, ev.session)
         return {"ok": True, "id": event_id, "summary": new_summary, "keywords": new_keywords}
     finally:
         store.close()
@@ -323,8 +363,12 @@ def handle_delete_event(db_path: Path, cfg_path: Path, params: dict[str, Any]) -
     cfg = _load_cfg(db_path, cfg_path)
     store = _open_store(db_path, cfg)
     try:
+        ev = store.get_event(event_id)
+        if not ev:
+            return {"ok": False, "error": f"事件 #{event_id} 不存在"}
         if hard:
             deleted = store.delete_event(event_id)
+            feedback.invalidate(store, ev.session)
             return {"ok": deleted, "id": event_id, "mode": "deleted",
                     **({} if deleted else {"error": f"事件 #{event_id} 不存在"})}
         with store.tx():
@@ -332,6 +376,7 @@ def handle_delete_event(db_path: Path, cfg_path: Path, params: dict[str, Any]) -
                 "UPDATE events SET archived = 1, pinned = 0 WHERE id = ?",
                 (event_id,),
             )
+            feedback.invalidate(store, ev.session)
         if cur.rowcount == 0:
             return {"ok": False, "error": f"事件 #{event_id} 不存在"}
         return {"ok": True, "id": event_id, "mode": "archived"}
@@ -345,28 +390,22 @@ def handle_resolve_doubt(db_path: Path, cfg_path: Path, params: dict[str, Any]) 
     except (KeyError, TypeError, ValueError):
         return {"ok": False, "error": "缺少合法的存疑 id"}
     answer = str(params.get("answer") or "").strip()
-    session = str(params.get("session") or "main").strip() or "main"
     cfg = _load_cfg(db_path, cfg_path)
     store = _open_store(db_path, cfg)
     try:
-        ok = store.resolve_doubt(doubt_id)
-        if not ok:
-            return {"ok": False, "error": f"存疑 #{doubt_id} 不存在或已解决"}
-        created_event_id = None
-        if answer:
-            now = int(time.time())
-            created_event_id = store.add_event(
-                session=session,
-                event_time=now,
-                tier=1,
-                weight=0.78,
-                keywords="",
-                summary=answer[:80],
-                raw=answer,
-                source="user",
-                kind="event",
-                pinned=False,
-            )
+        with store.tx():
+            row = store.conn.execute(
+                "SELECT session FROM doubts WHERE id = ? AND resolved = 0 AND converted = 0",
+                (doubt_id,),
+            ).fetchone()
+            if not row or not store.resolve_doubt(doubt_id):
+                return {"ok": False, "error": f"存疑 #{doubt_id} 不存在或已解决"}
+            created_event_id = None
+            if answer:
+                created_event_id = store.add_event(
+                    session=row["session"], tier=1, weight=0.78, w0=0.78,
+                    summary=answer[:80], raw=answer, source="user", kind="event",
+                )
         return {"ok": True, "id": doubt_id, "eventId": created_event_id}
     finally:
         store.close()
@@ -419,6 +458,8 @@ def handle_forget_entity(db_path: Path, cfg_path: Path, params: dict[str, Any]) 
                 ).fetchall()
                 ev_ids = [int(r["event_id"]) for r in ev_rows]
                 if ev_ids:
+                    for affected in {ev.session for ev in store.get_events(ev_ids)}:
+                        feedback.invalidate(store, affected)
                     marks = ",".join("?" * len(ev_ids))
                     archived_count = store.conn.execute(
                         f"UPDATE events SET archived = 1, pinned = 0 WHERE id IN ({marks})",
@@ -441,6 +482,16 @@ def handle_forget_entity(db_path: Path, cfg_path: Path, params: dict[str, Any]) 
         store.close()
 
 
+def _sessions(store: Store) -> list[str]:
+    # The kernel's list_sessions only lists turns, in lexicographical order.
+    rows = store.conn.execute(
+        "SELECT session, MAX(ts) FROM (SELECT session, ts FROM turns "
+        "UNION ALL SELECT session, ingest_time FROM events WHERE archived = 0) "
+        "GROUP BY session ORDER BY MAX(ts) DESC, session"
+    )
+    return [str(row[0]) for row in rows]
+
+
 def handle_recall_test(db_path: Path, cfg_path: Path, params: dict[str, Any]) -> dict[str, Any]:
     query = str(params.get("query") or "").strip()
     if not query:
@@ -449,12 +500,16 @@ def handle_recall_test(db_path: Path, cfg_path: Path, params: dict[str, Any]) ->
     cfg = _load_cfg(db_path, cfg_path)
     store = _open_store(db_path, cfg)
     try:
-        sessions = store.list_sessions()
+        sessions = _sessions(store)
         if not session:
             session = sessions[0] if sessions else "main"
 
+        # pack writes recall counters and session state. Enclose all simulation
+        # work in a transaction and roll it back, including nested Store.tx calls.
+        store.conn.execute("BEGIN")
         t0 = time.perf_counter()
-        l2 = l2_search(store, session, query, tz=cfg.timezone)
+        l2 = l2_search(store, session, query, tz=cfg.timezone,
+                       use_raw=cfg.retrieve.raw_turns, use_recent=cfg.retrieve.raw_recent)
         summary_explain = explain_rank(l2)
         items = []
         for it in l2.items:
@@ -472,7 +527,7 @@ def handle_recall_test(db_path: Path, cfg_path: Path, params: dict[str, Any]) ->
                 "tokens": int(it.total_tokens),
             })
 
-        pres = pack_context(store, session, query, cfg=cfg, degrade=False)
+        pres = pack_context(store, session, query, cfg=cfg, degrade=budget_mod.check(store, cfg).degraded)
         elapsed_ms = round((time.perf_counter() - t0) * 1000, 1)
         blocks = [
             {"name": b.name, "tokens": int(b.tokens), "text": b.text}
@@ -494,6 +549,7 @@ def handle_recall_test(db_path: Path, cfg_path: Path, params: dict[str, Any]) ->
             "trigger": pres.trigger.reason if pres.trigger else "",
         }
     finally:
+        store.conn.rollback()
         store.close()
 
 
@@ -641,19 +697,19 @@ def handle_export(db_path: Path, cfg_path: Path, params: dict[str, Any]) -> dict
     try:
         events = [dict(r) for r in store.conn.execute(
             "SELECT id, session, event_time, tier, weight, pinned, keywords, summary, raw "
-            "FROM events WHERE archived = 0 ORDER BY pinned DESC, event_time DESC LIMIT 500"
+            "FROM events WHERE archived = 0 ORDER BY pinned DESC, event_time DESC"
         ).fetchall()]
         facts = [dict(r) for r in store.conn.execute(
             "SELECT id, session, key, value, confidence FROM facts "
-            "WHERE valid_to IS NULL ORDER BY id DESC LIMIT 500"
+            "WHERE valid_to IS NULL ORDER BY id DESC"
         ).fetchall()]
         entities = [dict(r) for r in store.conn.execute(
             "SELECT id, canonical, type, aliases, confidence FROM entities "
-            "WHERE merged_into IS NULL ORDER BY last_seen DESC LIMIT 200"
+            "WHERE merged_into IS NULL ORDER BY last_seen DESC"
         ).fetchall()]
         doubts = [dict(r) for r in store.conn.execute(
             "SELECT id, session, question, impact, cost FROM doubts "
-            "WHERE resolved = 0 AND converted = 0 ORDER BY id DESC LIMIT 100"
+            "WHERE resolved = 0 AND converted = 0 ORDER BY id DESC"
         ).fetchall()]
     finally:
         store.close()
@@ -726,7 +782,7 @@ def handle_vitals(db_path: Path, cfg_path: Path, params: dict[str, Any]) -> dict
     cfg = _load_cfg(db_path, cfg_path)
     store = _open_store(db_path, cfg)
     try:
-        sessions = store.list_sessions()
+        sessions = _sessions(store)
         target = session or (sessions[0] if sessions else "main")
         aff = store.get_affect(target)
         affect_data = (
@@ -744,22 +800,13 @@ def handle_vitals(db_path: Path, cfg_path: Path, params: dict[str, Any]) -> dict
         )
         plans = [dict(r) for r in store.conn.execute(
             "SELECT id, session, content, due_at, recur, fired FROM plans "
-            "WHERE fired = 0 ORDER BY due_at ASC LIMIT 30"
+            "WHERE fired = 0 AND session = ? ORDER BY due_at ASC LIMIT 30", (target,)
         ).fetchall()]
-        curiosity = []
-        try:
-            curiosity = [
-                {
-                    "id": int(r["id"]),
-                    "session": str(r["session"]),
-                    "question": str(r["question"]),
-                    "status": str(r["status"]),
-                    "gapKind": str(r["gap_kind"]),
-                }
-                for r in store.curiosity_rows(limit=20)
-            ]
-        except Exception:
-            curiosity = []
+        curiosity = [
+            {"id": r.id, "session": r.session, "question": r.question,
+             "status": r.outcome, "gapKind": r.gap_kind}
+            for r in store.curiosity_rows(session=target, limit=20)
+        ]
         return {
             "ok": True,
             "session": target,
@@ -799,7 +846,9 @@ def handle_dismiss_plan(db_path: Path, cfg_path: Path, params: dict[str, Any]) -
     cfg = _load_cfg(db_path, cfg_path)
     store = _open_store(db_path, cfg)
     try:
-        store.mark_plan_fired(plan_id, missed=False)
+        # A dismissed plan is not a newly fired reminder for the next prompt.
+        if not store.mark_plan_fired(plan_id, missed=False, now=0):
+            return {"ok": False, "error": "计划不存在或已处理"}
         return {"ok": True, "id": plan_id}
     finally:
         store.close()
