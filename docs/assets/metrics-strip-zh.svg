@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 154" width="1200" height="154" role="img" aria-label="叙界记忆 v2.0.1 核心亮点：四路本地混合召回、省钱模式默认约200估算Token、默认本机整理零额外API费用、单文件本地SQLite与敏感遮盖">
+  <g transform="translate(12, 10)">
+    <rect x="0" y="0" width="282" height="134" rx="18" fill="#101730" stroke="#93c5fd" stroke-opacity="0.38" stroke-width="1.2" />
+    <rect x="20" y="0" width="66" height="3.2" rx="1.6" fill="#93c5fd" />
+    <polygon points="258.0,18.8 259.2,22.8 263.2,24.0 259.2,25.2 258.0,29.2 256.8,25.2 252.8,24.0 256.8,22.8" fill="#93c5fd" fill-opacity="0.9" />
+    <text x="22" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" font-weight="700" fill="#93c5fd">本地混合召回</text>
+    <text x="22" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-1" fill="#fffbeb">4 路融合</text>
+    <text x="22" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#cbd5e1">字词 · 同义词 · 中文语义 · 反馈排序</text>
+  </g>
+  <g transform="translate(310, 10)">
+    <rect x="0" y="0" width="282" height="134" rx="18" fill="#101730" stroke="#fde68a" stroke-opacity="0.38" stroke-width="1.2" />
+    <rect x="20" y="0" width="66" height="3.2" rx="1.6" fill="#fde68a" />
+    <polygon points="258.0,18.8 259.2,22.8 263.2,24.0 259.2,25.2 258.0,29.2 256.8,25.2 252.8,24.0 256.8,22.8" fill="#fde68a" fill-opacity="0.9" />
+    <text x="22" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" font-weight="700" fill="#fde68a">省钱模式记忆预算</text>
+    <text x="22" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-1" fill="#fffbeb">≤ 200</text>
+    <text x="22" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#cbd5e1">估算 Token / 轮 · 最多 3 条精准摘要</text>
+  </g>
+  <g transform="translate(608, 10)">
+    <rect x="0" y="0" width="282" height="134" rx="18" fill="#101730" stroke="#86efdb" stroke-opacity="0.38" stroke-width="1.2" />
+    <rect x="20" y="0" width="66" height="3.2" rx="1.6" fill="#86efdb" />
+    <polygon points="258.0,18.8 259.2,22.8 263.2,24.0 259.2,25.2 258.0,29.2 256.8,25.2 252.8,24.0 256.8,22.8" fill="#86efdb" fill-opacity="0.9" />
+    <text x="22" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" font-weight="700" fill="#86efdb">默认本机整理与评测</text>
+    <text x="22" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-1" fill="#fffbeb">0 额外费</text>
+    <text x="22" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#cbd5e1">整理 / 向量化 / 评测默认不调付费 API</text>
+  </g>
+  <g transform="translate(906, 10)">
+    <rect x="0" y="0" width="282" height="134" rx="18" fill="#101730" stroke="#f9a8d4" stroke-opacity="0.38" stroke-width="1.2" />
+    <rect x="20" y="0" width="66" height="3.2" rx="1.6" fill="#f9a8d4" />
+    <polygon points="258.0,18.8 259.2,22.8 263.2,24.0 259.2,25.2 258.0,29.2 256.8,25.2 252.8,24.0 256.8,22.8" fill="#f9a8d4" fill-opacity="0.9" />
+    <text x="22" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" font-weight="700" fill="#f9a8d4">隐私边界与本地存储</text>
+    <text x="22" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-1" fill="#fffbeb">单文件库</text>
+    <text x="22" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#cbd5e1">本地 SQLite · 常见密钥隐私自动遮盖</text>
+  </g>
+</svg>
